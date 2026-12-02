@@ -83,76 +83,58 @@
   .js .rv{opacity:0;filter:blur(8px);transform:translateY(24px);transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease)}
   .js .rv.in{opacity:1;filter:none;transform:none}
 
-  /* ---------- hero: framed panel with 3D exploded logo ---------- */
-  .hero{position:relative;height:100vh;min-height:640px;padding:12px;isolation:isolate}
-  .panel{position:relative;height:100%;border-radius:28px;overflow:hidden;border:1px solid var(--line);
-    background:radial-gradient(70% 80% at 70% 45%,#3a3a3c 0%,#1d1d1f 45%,#0b0b0c 100%)}
-  .panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 30%)}
-  .hero-in{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:22px clamp(18px,3.4vw,44px);pointer-events:none;will-change:filter,opacity,transform}
-  .hero-in a,.hero-in button{pointer-events:auto}
+  /* ---------- hero: the black gate (dark doors, light through the gap) ---------- */
+  .hero{position:relative;height:190vh;--p:0;background:#000}
+  .hero-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+    background:radial-gradient(55% 70% at 50% 46%,#0e0e0e 0%,#060606 45%,#000 80%)}
+  .scene{position:absolute;left:50%;top:0;height:100%;aspect-ratio:2/3;transform:translateX(-50%);perspective:5200px}
+  .scene>svg{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+  .floorwide{position:absolute;left:0;right:0;bottom:0;height:23.3%;background:linear-gradient(180deg,#0a0a0a,#020202);border-top:2px solid #0e0e0e}
+  .floorwide::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9vw,#121212 9vw calc(9vw + 2px));-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);opacity:.7}
+  .doorhead{position:absolute;left:29.6%;width:40.8%;top:14.2%;height:1.6%;background:#0c0c0c;z-index:2}
+  .doorsill{position:absolute;left:29.6%;width:40.8%;top:76.3%;height:.8%;background:#0e0e0e;z-index:2}
+  /* light behind the doors */
+  .gl{position:absolute;left:50%;width:calc(40% * (.11 + var(--p)*.89));transform:translateX(-50%);top:15%;height:61.7%;background:linear-gradient(180deg,#fff,#f6f6f6 80%,#fff);
+    box-shadow:0 0 calc(30px + var(--p)*160px) calc(4px + var(--p)*70px) rgba(255,255,255,calc(.45 + var(--p)*.4))}
+  .bloom{position:absolute;left:50%;top:46%;width:60%;height:85%;transform:translate(-50%,-50%) scaleX(calc(.18 + var(--p)*1.4));
+    background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent 78%);pointer-events:none;will-change:transform}
+  /* door leaves */
+  .leaf{position:absolute;top:15%;height:61.7%;width:20%;transform-style:preserve-3d;will-change:transform}
+  .leaf svg{position:absolute;inset:0;width:100%;height:100%}
+  .leaf.l{left:30%;transform-origin:0 50%;transform:rotateY(calc(27deg + var(--p)*58deg))}
+  .leaf.r{left:50%;transform-origin:100% 50%;transform:rotateY(calc(-27deg - var(--p)*58deg))}
+  /* light spilling across the floor */
+  .spill{position:absolute;left:50%;top:76.7%;width:46%;height:24%;transform:translateX(-50%) scaleX(calc(.22 + var(--p)*1.9));transform-origin:50% 0;
+    background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.45) 30%,rgba(255,255,255,.12) 70%,transparent);
+    clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:calc(.8 + var(--p)*.2);will-change:transform}
+  .spill::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;opacity:.55}
+  .flood{position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 45%,rgba(255,255,255,.9),rgba(255,255,255,.25) 60%,transparent);opacity:calc((var(--p) - .55)*1.6);pointer-events:none}
+  .vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 85% at 50% 48%,transparent 45%,rgba(0,0,0,.85) 100%)}
+
+  /* text over the scene */
+  .hero-ui{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(18px,3.4vw,44px) 26px;opacity:calc(1 - var(--p)*2.2);pointer-events:none}
+  .hero-ui a,.hero-ui button{pointer-events:auto}
   .h-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-  .wordlogo{font-weight:500;letter-spacing:.18em;font-size:clamp(14px,1.5vw,18px);line-height:1.25;text-decoration:none;text-transform:uppercase}
+  .wordlogo{font-weight:500;letter-spacing:.18em;font-size:clamp(13px,1.4vw,16px);line-height:1.25;text-decoration:none;text-transform:uppercase;color:#cfcfcf}
   .wordlogo span{display:flex;justify-content:space-between;gap:30px}
   .h-nav{display:none;gap:clamp(18px,3vw,44px);font-size:13px;padding-top:4px}
-  .h-nav a{text-decoration:none;color:#d6d6d6}.h-nav a:hover{color:#fff}
+  .h-nav a{text-decoration:none;color:#9a9a9a}.h-nav a:hover{color:#fff}
   @media (min-width:860px){.h-nav{display:flex}}
-  .ulink{font-size:13px;text-decoration:none;padding-bottom:3px;border-bottom:1px solid currentColor;white-space:nowrap}
-  .ulink:hover{color:#fff;box-shadow:0 8px 14px -10px rgba(255,255,255,.6)}
-  .h-mid{position:relative;display:grid;align-content:end;padding-bottom:2vh}
-  .h-count{font-size:12px;letter-spacing:.08em;color:#cfcfcf}
-  .h-copy{max-width:min(660px,100%)}
-  .hero h1{font-size:clamp(26px,3vw,40px);line-height:1.15;font-weight:300;letter-spacing:.02em;text-transform:uppercase;margin-top:14px}
-  .hero h1 b{font-weight:700}
-  .hero .lead{color:#cfcfcf;font-size:13.5px;font-weight:500;margin-top:16px;max-width:30ch}
-  .slash{font-size:22px;font-weight:300;color:#d6d6d6;margin-top:26px}
-  .hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .ulink{font-size:13px;text-decoration:none;padding-bottom:3px;border-bottom:1px solid currentColor;white-space:nowrap;color:#cfcfcf}
+  .ulink:hover{color:#fff}
+  .h-bottom{display:grid;gap:14px;justify-items:center;text-align:center}
+  .hero h1{font-size:clamp(13px,1.25vw,16px);font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#e9e9e9;max-width:40ch;line-height:1.7;padding-left:.32em}
+  .hero .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
   .hero .actions .btn{min-height:40px;padding:9px 18px;font-size:13px}
-  .h-side{position:absolute;right:0;bottom:8%;max-width:280px;font-size:12px;line-height:1.7;color:#cfcfcf;display:none}
-  .h-side .ulink{display:inline-block;margin-top:16px;color:#fff}
-  .dots2{position:absolute;right:32%;top:46%;display:none;gap:5px}
-  .dots2 i{width:4px;height:4px;border-radius:50%;background:#fff;display:block}
-  @media (min-width:980px){.h-side{display:block}.dots2{display:flex}}
-  .h-bot{display:flex;align-items:center;gap:clamp(40px,12vw,150px);font-size:13px;color:#d6d6d6}
-  .h-bot button,.h-bot a{background:none;border:0;padding:6px 0;display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
-  .h-bot svg{width:14px;height:14px}
-  .h-bot .scroll svg{animation:nudge 1.8s ease-in-out infinite}
+  .h-row{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:12px;color:#8c8c8c;letter-spacing:.12em;text-transform:uppercase}
+  .h-row button,.h-row a{background:none;border:0;padding:6px 0;display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
+  .h-row svg{width:14px;height:14px}
+  .h-row .scroll svg{animation:nudge 1.8s ease-in-out infinite}
   @keyframes nudge{50%{transform:translateY(4px)}}
-  .h-bot .copied{color:#fff}
-
-  /* hands (robot meets human) */
-  .hands{position:absolute;left:0;right:0;top:12%;height:46%;z-index:1;pointer-events:none}
-  .hand{position:absolute;top:0;height:100%;width:46%;will-change:transform}
-  .hand svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .hand.robot{left:-3%}
-  .hand.human{right:-3%}
-  .spark{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;opacity:0;will-change:transform,opacity}
-  .spark::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#fff 0,rgba(255,255,255,.75) 14%,rgba(255,255,255,.18) 42%,transparent 70%)}
-  .spark::after{content:"";position:absolute;inset:-40px;background:conic-gradient(from 0deg,transparent 0 8%,rgba(255,255,255,.35) 9%,transparent 10% 33%,rgba(255,255,255,.3) 34%,transparent 35% 58%,rgba(255,255,255,.35) 59%,transparent 60% 83%,rgba(255,255,255,.28) 84%,transparent 85%);
-    -webkit-mask:radial-gradient(closest-side,transparent 30%,#000 45%,transparent 75%);mask:radial-gradient(closest-side,transparent 30%,#000 45%,transparent 75%);animation:rays 6s linear infinite}
-  @keyframes rays{to{transform:rotate(360deg)}}
-  .pulse{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid #fff;opacity:0;pointer-events:none}
-  .touch .pulse{animation:pulse 1.6s ease-out infinite}
-  @keyframes pulse{0%{transform:scale(.4);opacity:.9}100%{transform:scale(4.5);opacity:0}}
-  .hint{position:absolute;left:50%;top:calc(12% + 46% + 6px);transform:translateX(-50%);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8c8c8c;transition:opacity .4s;z-index:2;white-space:nowrap}
-  .touch ~ .hint,.hint.off{opacity:0}
-  .glow3d{position:absolute;left:50%;top:35%;width:min(80vw,820px);aspect-ratio:2/1;transform:translate(-50%,-50%);border-radius:50%;z-index:0;
-    background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent 72%);pointer-events:none}
-  .brandmark{position:absolute;right:0;bottom:6%;display:none;text-align:right;letter-spacing:.32em;font-size:18px;font-weight:500;text-transform:uppercase}
-  .brandmark small{display:block;font-size:9px;letter-spacing:.5em;color:#9a9a9a;margin-top:4px}
-  @media (min-width:980px){.brandmark{display:block}}
-  @media (max-width:979px){
-    .hero{height:auto;min-height:100svh}
-    .panel{min-height:calc(100svh - 24px)}
-    .hero-in{position:relative;min-height:calc(100svh - 24px)}
-    .h-mid{align-content:end;padding-top:48vw}
-    .hands{top:10%;height:auto;aspect-ratio:2.1/1}
-    .hand{width:96%}.hand.robot{left:-49%}.hand.human{right:-49%}
-    .hint{top:calc(10% + 50vw)}
-    .spark{width:110px;height:110px;margin:-55px 0 0 -55px}
-    .glow3d{top:22%;width:120vw}
-    .h-bot{display:none}
-    .hero-in{padding-bottom:84px}
-  }
+  .h-row .copied{color:#fff}
+  @media (max-width:699px){.h-row{display:none}.hero-ui{padding-bottom:96px}}
+  @media (prefers-reduced-motion:reduce){.hero{height:100vh}.hero{--p:.08!important}.h-row .scroll svg{animation:none}}
 
   /* ---------- made-for grid ---------- */
   .madefor{padding:10px 0 20px}
@@ -425,98 +407,99 @@
 
 <main id="main">
 
-  <!-- ===== HERO (3D exploded logo) ===== -->
+  <!-- ===== HERO: the black gate ===== -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="panel">
-      <div class="glow3d" aria-hidden="true"></div>
-      <div class="hands" id="hands" aria-hidden="true">
-        <div class="hand robot" id="robot"><svg viewBox="0 0 700 300" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+    <div class="hero-stick">
+      <div class="floorwide" aria-hidden="true"></div>
+      <div class="scene" aria-hidden="true">
+        <div class="bloom"></div>
+        <div class="gl"></div>
+        <svg viewBox="0 0 1000 1500" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050505"/><stop offset=".5" stop-color="#101010"/><stop offset="1" stop-color="#060606"/></linearGradient>
+            <linearGradient id="flr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0b0b"/><stop offset="1" stop-color="#030303"/></linearGradient>
+          </defs>
+          <!-- wall panels -->
+          <g fill="none" stroke="#101010" stroke-width="3"><rect x="20" y="120" width="160" height="1000"/><rect x="820" y="120" width="160" height="1000"/><rect x="40" y="140" width="120" height="420"/><rect x="40" y="620" width="120" height="460"/><rect x="840" y="140" width="120" height="420"/><rect x="840" y="620" width="120" height="460"/></g>
+          <!-- pilasters -->
+          <rect x="205" y="185" width="80" height="965" fill="url(#pil)"/><rect x="715" y="185" width="80" height="965" fill="url(#pil)"/>
+          <g stroke="#161616" stroke-width="2"><path d="M225 230v860M245 230v860M265 230v860M735 230v860M755 230v860M775 230v860"/></g>
+          <rect x="195" y="170" width="100" height="26" fill="#0d0d0d"/><rect x="705" y="170" width="100" height="26" fill="#0d0d0d"/>
+          <rect x="195" y="1105" width="100" height="45" fill="#0b0b0b"/><rect x="705" y="1105" width="100" height="45" fill="#0b0b0b"/>
+          <!-- door surround and cornice -->
+          <rect x="285" y="205" width="430" height="945" fill="none" stroke="#141414" stroke-width="10"/>
+          <rect x="296" y="218" width="408" height="932" fill="none" stroke="#0c0c0c" stroke-width="6"/>
+          <path d="M180 170h640l-20-34H200z" fill="#0d0d0d"/><rect x="170" y="128" width="660" height="12" fill="#101010"/>
+          <path d="M440 128c10-34 50-46 60-46s50 12 60 46" fill="#0d0d0d" stroke="#151515" stroke-width="2"/>
+          <text x="500" y="162" text-anchor="middle" fill="#4a4a4a" font-family="Poppins, sans-serif" font-size="17" letter-spacing="12">BLACKGATE</text>
+          <!-- floor -->
+          <rect x="0" y="1150" width="1000" height="350" fill="url(#flr)"/>
+          <g stroke="#151515" stroke-width="2"><path d="M0 1190h1000M0 1250h1000M0 1335h1000M0 1450h1000"/><path d="M500 1150L500 1500M420 1150L300 1500M580 1150L700 1500M340 1150L100 1500M660 1150L900 1500M260 1150L-100 1500M740 1150L1100 1500"/></g>
+          <rect x="0" y="1146" width="1000" height="6" fill="#0e0e0e"/>
+        </svg>
+        <div class="leaf l"><svg viewBox="0 0 200 925" preserveAspectRatio="none">
             <defs>
-              <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1b"/><stop offset=".22" stroke-opacity="1" stop-color="#e9e9e9"/><stop offset=".38" stop-color="#8a8a8a"/><stop offset=".62" stop-color="#2b2b2b"/><stop offset=".85" stop-color="#9c9c9c"/><stop offset="1" stop-color="#151515"/></linearGradient>
-              <linearGradient id="chrome2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".45" stop-color="#6e6e6e"/><stop offset="1" stop-color="#101010"/></linearGradient>
-              <radialGradient id="joint" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d9d9d9"/><stop offset=".35" stop-color="#3a3a3a"/><stop offset="1" stop-color="#050505"/></radialGradient>
+              <linearGradient id="woodl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#070707"/><stop offset="1" stop-color="#151515"/></linearGradient>
+              <linearGradient id="riml" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
             </defs>
-            <g transform="rotate(7 350 150)">
-              <!-- forearm -->
-              <rect x="-460" y="96" width="750" height="92" rx="30" fill="url(#chrome)"/>
-              <rect x="-460" y="96" width="750" height="92" rx="30" fill="none" stroke="#000" stroke-opacity=".5"/>
-              <path d="M-250 106v72M-90 106v72" stroke="#000" stroke-opacity=".45" stroke-width="2"/><rect x="-170" y="90" width="40" height="104" rx="10" fill="url(#chrome2)" stroke="#000" stroke-opacity=".5"/>
-              <path d="M40 108v68M150 106v72" stroke="#000" stroke-opacity=".45" stroke-width="2"/>
-              <rect x="205" y="90" width="40" height="104" rx="10" fill="url(#chrome2)" stroke="#000" stroke-opacity=".5"/>
-              <circle cx="95" cy="120" r="4" fill="#111"/><circle cx="95" cy="164" r="4" fill="#111"/><circle cx="180" cy="120" r="4" fill="#111"/><circle cx="180" cy="164" r="4" fill="#111"/>
-              <path d="M60 184l10 22h24l8-22" fill="#141414" stroke="#555" stroke-width="1.5"/>
-              <!-- wrist -->
-              <ellipse cx="312" cy="142" rx="30" ry="42" fill="url(#joint)" stroke="#000"/>
-              <ellipse cx="312" cy="142" rx="14" ry="20" fill="none" stroke="#9a9a9a" stroke-opacity=".6"/>
-              <!-- palm -->
-              <path d="M330 108c40-10 90-8 120 0 10 3 14 12 14 22v34c0 12-6 22-18 26-36 8-80 8-114-2-10-3-16-12-16-22v-38c0-10 4-18 14-20z" fill="url(#chrome)" stroke="#000" stroke-opacity=".6"/>
-              <path d="M345 125h100M345 170h95" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
-              <!-- curled fingers -->
-              <g fill="url(#chrome2)" stroke="#000" stroke-opacity=".6">
-                <g transform="translate(458 146) rotate(28)"><rect x="0" y="-9" width="46" height="18" rx="9"/><circle cx="48" cy="0" r="8" fill="url(#joint)"/><g transform="translate(48 0) rotate(62)"><rect x="0" y="-8" width="36" height="16" rx="8"/><circle cx="38" cy="0" r="7" fill="url(#joint)"/><g transform="translate(38 0) rotate(55)"><path d="M0-7h18c6 0 9 4 9 7s-3 7-9 7H0z"/></g></g></g>
-                <g transform="translate(452 166) rotate(40)"><rect x="0" y="-9" width="40" height="18" rx="9"/><circle cx="42" cy="0" r="8" fill="url(#joint)"/><g transform="translate(42 0) rotate(58)"><rect x="0" y="-8" width="32" height="16" rx="8"/><circle cx="34" cy="0" r="7" fill="url(#joint)"/><g transform="translate(34 0) rotate(55)"><path d="M0-7h16c6 0 9 4 9 7s-3 7-9 7H0z"/></g></g></g>
-                <g transform="translate(440 182) rotate(52)"><rect x="0" y="-8" width="34" height="16" rx="8"/><circle cx="36" cy="0" r="7" fill="url(#joint)"/><g transform="translate(36 0) rotate(56)"><rect x="0" y="-7" width="26" height="14" rx="7"/><g transform="translate(28 0) rotate(50)"><path d="M0-6h13c5 0 8 3 8 6s-3 6-8 6H0z"/></g></g></g>
-              </g>
-              <!-- thumb -->
-              <g fill="url(#chrome2)" stroke="#000" stroke-opacity=".6" transform="translate(410 186) rotate(58)"><rect x="0" y="-10" width="40" height="20" rx="10"/><circle cx="42" cy="0" r="8" fill="url(#joint)"/><g transform="translate(42 0) rotate(-32)"><path d="M0-9h26c7 0 10 5 10 9s-3 9-10 9H0z"/></g></g>
-              <!-- index finger (pointing) -->
-              <g fill="url(#chrome2)" stroke="#000" stroke-opacity=".6">
-                <rect x="462" y="112" width="70" height="22" rx="11"/>
-                <circle cx="536" cy="123" r="10" fill="url(#joint)"/>
-                <g transform="translate(536 123) rotate(6)"><rect x="6" y="-10" width="56" height="20" rx="10"/><circle cx="66" cy="0" r="9" fill="url(#joint)"/>
-                  <g transform="translate(66 0) rotate(8)"><path d="M6-9h36c9 0 14 5 14 9s-5 9-14 9H6z"/><path d="M14-3h24" stroke="#fff" stroke-opacity=".5"/></g></g>
-              </g>
+            <rect width="200" height="925" fill="url(#woodl)"/>
+            <g fill="none" stroke="#1d1d1d" stroke-width="2">
+              <path d="M26 360V140C26 70 174 70 174 140V360Z"/><path d="M38 348V145C38 88 162 88 162 145V348Z" stroke="#141414" stroke-width="6"/>
+              <rect x="26" y="392" width="148" height="120" rx="3"/><rect x="38" y="404" width="124" height="96" stroke="#141414" stroke-width="6"/>
+              <rect x="26" y="544" width="148" height="300" rx="3"/><rect x="38" y="556" width="124" height="276" stroke="#141414" stroke-width="6"/>
             </g>
+            <g fill="none" stroke="#242424" stroke-width="1.6">
+              <path d="M100 150c-20 18-20 46 0 64 20-18 20-46 0-64zM100 214v50M74 230c12 8 40 8 52 0M80 270c10-16 30-16 40 0"/>
+              <circle cx="100" cy="300" r="14"/><path d="M60 300h26M114 300h26"/>
+              <path d="M100 420l30 32-30 32-30-32z"/><circle cx="100" cy="452" r="8"/>
+              <path d="M100 600c-34 30-34 82 0 110 34-28 34-80 0-110zM100 640v40M70 760h60M84 790h32"/>
+              <path d="M58 660c14 6 14 28 0 34M142 660c-14 6-14 28 0 34"/>
+            </g>
+            <rect x="196" y="0" width="4" height="925" fill="url(#riml)"/>
+            <rect x="100" y="470" width="10" height="34" rx="3" fill="#1c1c1c" stroke="#2c2c2c"/>
           </svg></div>
-        <div class="hand human" id="human"><svg viewBox="0 0 700 300" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+        <div class="leaf r"><svg viewBox="0 0 200 925" preserveAspectRatio="none">
             <defs>
-              <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dedede"/><stop offset=".35" stop-color="#b9b9b9"/><stop offset=".75" stop-color="#8a8a8a"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient>
-              <linearGradient id="skin2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfcfcf"/><stop offset=".6" stop-color="#8e8e8e"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient>
+              <linearGradient id="woodr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#151515"/><stop offset="1" stop-color="#070707"/></linearGradient>
+              <linearGradient id="rimr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
             </defs>
-            <g transform="rotate(-6 350 150)">
-              <!-- forearm and back of hand -->
-              <path d="M1200 90L700 98C600 100 540 106 470 112C424 116 380 122 340 132C318 138 306 150 310 164C314 180 334 190 362 194C402 200 452 200 492 198C532 196 572 204 612 206L1200 216Z" fill="url(#skin)"/>
-              <path d="M520 116c40 6 90 6 150 0M560 196c50-4 100-2 160 2" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="6"/>
-              <path d="M470 112c-10 30-10 60 2 86" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
-              <!-- curled fingers hanging down -->
-              <g fill="url(#skin2)" stroke="#000" stroke-opacity=".18" stroke-width="1.5">
-                <path d="M392 182c-14 10-22 34-20 58 1 14 12 20 22 14 8-6 8-26 14-44 4-12 2-26-16-28z"/>
-                <path d="M356 178c-16 8-26 30-26 54 0 14 10 22 20 16 10-6 10-26 16-42 4-12 4-26-10-28z"/>
-                <path d="M322 168c-16 6-26 26-28 48-1 13 8 20 18 15 9-5 10-23 16-37 5-12 6-24-6-26z"/>
-              </g>
-              <!-- thumb tucked under -->
-              <path d="M420 190c-20 6-46 18-68 34-10 7-8 20 4 20 22 0 52-16 72-30 14-10 10-28-8-24z" fill="url(#skin2)" stroke="#000" stroke-opacity=".15" stroke-width="1.5"/>
-              <!-- index finger pointing -->
-              <path d="M345 133C280 130 180 132 90 136c-30 2-52 4-66 9-10 4-12 13-4 17 12 5 36 4 64 2 88-4 180-6 262-2 20 1 26-28-1-29z" fill="url(#skin)" stroke="#000" stroke-opacity=".15" stroke-width="1.5"/>
-              <path d="M210 136c2 6 2 12 0 18M120 139c2 5 2 10 0 15" stroke="#000" stroke-opacity=".18" stroke-width="2" fill="none"/>
-              <path d="M40 145c8-2 18-2 26 0" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>
+            <rect width="200" height="925" fill="url(#woodr)"/>
+            <g fill="none" stroke="#1d1d1d" stroke-width="2">
+              <path d="M26 360V140C26 70 174 70 174 140V360Z"/><path d="M38 348V145C38 88 162 88 162 145V348Z" stroke="#141414" stroke-width="6"/>
+              <rect x="26" y="392" width="148" height="120" rx="3"/><rect x="38" y="404" width="124" height="96" stroke="#141414" stroke-width="6"/>
+              <rect x="26" y="544" width="148" height="300" rx="3"/><rect x="38" y="556" width="124" height="276" stroke="#141414" stroke-width="6"/>
             </g>
+            <g fill="none" stroke="#242424" stroke-width="1.6">
+              <path d="M100 150c-20 18-20 46 0 64 20-18 20-46 0-64zM100 214v50M74 230c12 8 40 8 52 0M80 270c10-16 30-16 40 0"/>
+              <circle cx="100" cy="300" r="14"/><path d="M60 300h26M114 300h26"/>
+              <path d="M100 420l30 32-30 32-30-32z"/><circle cx="100" cy="452" r="8"/>
+              <path d="M100 600c-34 30-34 82 0 110 34-28 34-80 0-110zM100 640v40M70 760h60M84 790h32"/>
+              <path d="M58 660c14 6 14 28 0 34M142 660c-14 6-14 28 0 34"/>
+            </g>
+            <rect x="0" y="0" width="4" height="925" fill="url(#rimr)"/>
+            <rect x="90" y="470" width="10" height="34" rx="3" fill="#1c1c1c" stroke="#2c2c2c"/>
           </svg></div>
-        <div class="spark" id="spark"><span class="pulse"></span></div>
+        <div class="doorhead"></div><div class="doorsill"></div>
+        <div class="spill"></div>
       </div>
-      <p class="hint" id="hint" aria-hidden="true">Move to the middle</p>
-      <div class="hero-in" id="hero-in">
+      <div class="flood" aria-hidden="true"></div>
+      <div class="vign" aria-hidden="true"></div>
+      <div class="hero-ui" id="hero-in">
         <div class="h-top">
           <a class="wordlogo" href="#top" aria-label="BlackGate Studio, home">BlackGate<span><b style="font-weight:500">/</b><b style="font-weight:500">Studio</b></span></a>
           <nav class="h-nav" aria-label="Quick links"><a href="#work">Work,</a><a href="#services">Services,</a><a href="#pricing">Pricing,</a></nav>
           <a class="ulink" href="#contact">Get a free sample?</a>
         </div>
-        <div class="h-mid">
-          <p class="h-count" aria-hidden="true">01 / 05</p>
-          <div class="h-copy">
-            <h1 id="hero-title"><span class="thin">Make your</span> <b>business</b><br><span class="thin">work for you</span></h1>
-            <p class="lead">Low-cost websites, apps and tools for small businesses across the Philippines. See a free sample first.</p>
-            <p class="slash" aria-hidden="true">/</p>
-            <div class="actions">
-              <a class="btn btn-white" href="https://m.me/61597055002432" target="_blank" rel="noopener">Message me<span class="sr-only"> on Messenger (opens in a new tab)</span></a>
-              <a class="btn" href="#work">See samples <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
+        <div class="h-bottom">
+          <h1 id="hero-title">Websites, apps &amp; tools small businesses can afford</h1>
+          <div class="actions">
+            <a class="btn btn-white" href="https://m.me/61597055002432" target="_blank" rel="noopener">Message me<span class="sr-only"> on Messenger (opens in a new tab)</span></a>
+            <a class="btn" href="#work">See samples <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
-          <p class="brandmark" aria-hidden="true">BlackGate<small>Studio</small></p>
-        </div>
-        <div class="h-bot">
-          <button type="button" id="share"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3" stroke="currentColor" stroke-width="1.6"/></svg><span>Share</span></button>
-          <a class="scroll" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>Scroll</a>
+          <div class="h-row">
+            <button type="button" id="share"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3" stroke="currentColor" stroke-width="1.6"/></svg><span>Share</span></button>
+            <a class="scroll" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>Scroll to open</a>
+          </div>
         </div>
       </div>
     </div>
@@ -772,37 +755,8 @@
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
 
-  /* ---- hero hands: they reach for each other as the cursor nears the middle ---- */
-  var handsEl=document.getElementById('hands'),robot=document.getElementById('robot'),human=document.getElementById('human'),
-      spark=document.getElementById('spark'),hint=document.getElementById('hint'),heroEl=document.getElementById('top'),stage=handsEl;
-  var hTarget=0,hCur=0,spread=0,heroVisible=true,lastT=performance.now(),touching=false,tapHold=0;
-  var canHover=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  heroEl.addEventListener('pointermove',function(e){
-    if(e.pointerType!=='mouse')return;
-    var dx=Math.abs(e.clientX-innerWidth/2)/(innerWidth/2);
-    hTarget=clamp(1-dx*1.25,0,1);
-  },{passive:true});
-  heroEl.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hTarget=0});
-  heroEl.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){tapHold=performance.now()+2200;hint.classList.add('off')}});
-  if(!canHover)hint.textContent='Tap to connect';
-  var handsW=handsEl.offsetWidth;window.addEventListener('resize',function(){handsW=handsEl.offsetWidth});
-  function drawHands(now){
-    var dt=Math.min(64,now-lastT);lastT=now;
-    var t=hTarget;
-    if(!canHover){t=now<tapHold?1:(.45+.45*Math.sin(now/1400))}
-    if(reduce)t=.85;
-    hCur+=(t-hCur)*(1-Math.pow(.88,dt/16.7));
-    var w=handsW,maxShift=w*(canHover?.082:.07),pull=spread*w*.18;
-    var e=hCur*hCur*(3-2*hCur);
-    robot.style.transform='translate3d('+(e*maxShift-pull).toFixed(1)+'px,'+(-e*4).toFixed(1)+'px,0) rotate('+(e*-2).toFixed(2)+'deg)';
-    human.style.transform='translate3d('+(-e*maxShift+pull).toFixed(1)+'px,'+(-e*4).toFixed(1)+'px,0) rotate('+(e*2).toFixed(2)+'deg)';
-    var so=clamp((e-.78)/.2,0,1)*(1-spread);
-    spark.style.opacity=so.toFixed(3);spark.style.transform='scale('+(.4+so*.8).toFixed(3)+')';
-    var tch=e>.96&&spread<.2;if(tch!==touching){touching=tch;handsEl.classList.toggle('touch',tch);if(tch&&canHover)hint.classList.add('off')}
-  }
-  function loop(now){if(heroVisible)drawHands(now);requestAnimationFrame(loop)}
-  requestAnimationFrame(loop);
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting},{threshold:0}).observe(heroEl);
+  /* ---- hero gate: doors open as you scroll (see onScroll) ---- */
+  var gateHero=document.getElementById('top');
 
   // share button
   document.getElementById('share').addEventListener('click',function(){
@@ -856,7 +810,7 @@
   var heroIn=document.getElementById('hero-in'),reel=document.getElementById('reel'),pct=document.getElementById('pct'),prog=document.getElementById('prog'),
       partner=document.getElementById('how'),ph=document.getElementById('ph'),launch=document.getElementById('launch'),stSec=document.getElementById('statement'),ticking=false;
   var vh=innerHeight,maxY=1,last={},lastLit=-1,lastLw=-1;
-  function measure(){vh=innerHeight;maxY=Math.max(1,document.documentElement.scrollHeight-vh)}
+  var heroH=0;function measure(){vh=innerHeight;maxY=Math.max(1,document.documentElement.scrollHeight-vh);heroH=gateHero.offsetHeight}
   function set(el,key,prop,val){if(last[key]!==val){last[key]=val;if(prop==='textContent')el.textContent=val;else if(prop.charAt(0)==='-')el.style.setProperty(prop,val);else el.style[prop]=val}}
   function onScroll(){
     ticking=false;
@@ -866,13 +820,7 @@
     // --- writes ---
     set(pct,'pct','textContent',Math.round(pr0*100)+'%');set(prog,'prog','--p',(pr0*100).toFixed(1)+'%');
     if(reduce)return;
-    if(y<vh*1.1){
-      var hp=clamp(y/(vh*.7),0,1),bl=Math.round(hp*24)/2;
-      set(heroIn,'ho','opacity',String(Math.max(0,1-hp*1.1)));
-      set(heroIn,'hf','filter',bl?'blur('+bl+'px)':'none');
-      set(heroIn,'ht','transform','translate3d(0,'+(-hp*60).toFixed(1)+'px,0) scale('+(1-hp*.05).toFixed(3)+')');
-      spread=hp;set(stage,'sg','opacity',String(Math.max(0,1-hp*.9)));
-    }
+    if(y<heroH+vh){set(gateHero,'gp','--p',clamp(y/Math.max(1,heroH-vh),0,1).toFixed(3))}
     if(rr.top<vh&&rr.bottom>0)set(reel,'rs','--s',(.88+.12*clamp(1-(rr.top/(vh*.9)),0,1)).toFixed(3));
     if(sr.top<vh&&sr.bottom>0){
       var sp=clamp((vh*.85-sr.top)/(sr.height*.9),0,1),lit=Math.floor(sp*words.length*1.05);
