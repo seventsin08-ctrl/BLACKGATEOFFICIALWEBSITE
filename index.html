@@ -84,7 +84,7 @@
   .js .rv.in{opacity:1;filter:none;transform:none}
 
   /* ---------- hero: the black gate (dark doors, light through the gap) ---------- */
-  .hero{position:relative;height:190vh;--p:0;background:#000}
+  .hero{position:relative;height:300vh;--p:0;--d:0;--z:0;--w:0;--e:0;background:#000}
   .hero-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
     background:radial-gradient(55% 70% at 50% 46%,#0e0e0e 0%,#060606 45%,#000 80%)}
   .scene{position:absolute;left:50%;top:0;height:100%;aspect-ratio:2/3;transform:translateX(-50%);perspective:5200px}
@@ -94,26 +94,28 @@
   .doorhead{position:absolute;left:29.6%;width:40.8%;top:14.2%;height:1.6%;background:#0c0c0c;z-index:2}
   .doorsill{position:absolute;left:29.6%;width:40.8%;top:76.3%;height:.8%;background:#0e0e0e;z-index:2}
   /* light behind the doors */
-  .gl{position:absolute;left:50%;width:calc(40% * (.11 + var(--p)*.89));transform:translateX(-50%);top:15%;height:61.7%;background:linear-gradient(180deg,#fff,#f6f6f6 80%,#fff);
-    box-shadow:0 0 calc(30px + var(--p)*160px) calc(4px + var(--p)*70px) rgba(255,255,255,calc(.45 + var(--p)*.4))}
-  .bloom{position:absolute;left:50%;top:46%;width:60%;height:85%;transform:translate(-50%,-50%) scaleX(calc(.18 + var(--p)*1.4));
+  .gl{position:absolute;left:50%;width:calc(40% * (.11 + var(--d)*.89));transform:translateX(-50%);top:15%;height:61.7%;background:linear-gradient(180deg,#fff,#f6f6f6 80%,#fff);
+    box-shadow:0 0 calc(30px + var(--d)*160px) calc(4px + var(--d)*70px) rgba(255,255,255,calc(.45 + var(--d)*.4))}
+  .bloom{position:absolute;left:50%;top:46%;width:60%;height:85%;transform:translate(-50%,-50%) scaleX(calc(.18 + var(--d)*1.4));
     background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent 78%);pointer-events:none;will-change:transform}
   /* door leaves */
   .leaf{position:absolute;top:15%;height:61.7%;width:20%;transform-style:preserve-3d;will-change:transform}
   .leaf svg{position:absolute;inset:0;width:100%;height:100%}
-  .leaf.l{left:30%;transform-origin:0 50%;transform:rotateY(calc(27deg + var(--p)*58deg))}
-  .leaf.r{left:50%;transform-origin:100% 50%;transform:rotateY(calc(-27deg - var(--p)*58deg))}
+  .leaf.l{left:30%;transform-origin:0 50%;transform:rotateY(calc(27deg + var(--d)*58deg))}
+  .leaf.r{left:50%;transform-origin:100% 50%;transform:rotateY(calc(-27deg - var(--d)*58deg))}
   /* light spilling across the floor */
-  .spill{position:absolute;left:50%;top:76.7%;width:46%;height:24%;transform:translateX(-50%) scaleX(calc(.22 + var(--p)*1.9));transform-origin:50% 0;
+  .spill{position:absolute;left:50%;top:76.7%;width:46%;height:24%;transform:translateX(-50%) scaleX(calc(.22 + var(--d)*1.9));transform-origin:50% 0;
     background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.45) 30%,rgba(255,255,255,.12) 70%,transparent);
-    clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:calc(.8 + var(--p)*.2);will-change:transform}
+    clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);opacity:calc(.8 + var(--d)*.2);will-change:transform}
   .spill::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     mix-blend-mode:multiply;opacity:.55}
-  .flood{position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 45%,rgba(255,255,255,.9),rgba(255,255,255,.25) 60%,transparent);opacity:calc((var(--p) - .55)*1.6);pointer-events:none}
+  .flood{position:absolute;inset:0;z-index:2;background:radial-gradient(70% 80% at 50% 46%,#fff 0,#fff 35%,rgba(255,255,255,.85) 60%,rgba(255,255,255,.4));opacity:calc(var(--w) * (1 - var(--e)));pointer-events:none}
+  .cam{position:absolute;inset:0;transform-origin:50% 46%;transform:scale(calc(1 + var(--z)*var(--z)*9));opacity:calc(1 - var(--e));will-change:transform,opacity}
+  .vign{opacity:calc(1 - var(--z))}
   .vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 85% at 50% 48%,transparent 45%,rgba(0,0,0,.85) 100%)}
 
   /* text over the scene */
-  .hero-ui{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(18px,3.4vw,44px) 26px;opacity:calc(1 - var(--p)*2.2);pointer-events:none}
+  .hero-ui{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(18px,3.4vw,44px) 26px;opacity:calc(1 - var(--p)*4.5);pointer-events:none}
   .hero-ui a,.hero-ui button{pointer-events:auto}
   .h-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
   .wordlogo{font-weight:500;letter-spacing:.18em;font-size:clamp(13px,1.4vw,16px);line-height:1.25;text-decoration:none;text-transform:uppercase;color:#cfcfcf}
@@ -134,7 +136,7 @@
   @keyframes nudge{50%{transform:translateY(4px)}}
   .h-row .copied{color:#fff}
   @media (max-width:699px){.h-row{display:none}.hero-ui{padding-bottom:96px}}
-  @media (prefers-reduced-motion:reduce){.hero{height:100vh}.hero{--p:.08!important}.h-row .scroll svg{animation:none}}
+  @media (prefers-reduced-motion:reduce){.hero{height:100vh}.hero{--p:0!important;--d:.05!important;--z:0!important;--w:0!important}.h-row .scroll svg{animation:none}}
 
   /* ---------- made-for grid ---------- */
   .madefor{padding:10px 0 20px}
@@ -410,8 +412,9 @@
   <!-- ===== HERO: the black gate ===== -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-stick">
-      <div class="floorwide" aria-hidden="true"></div>
-      <div class="scene" aria-hidden="true">
+      <div class="cam" aria-hidden="true">
+      <div class="floorwide"></div>
+      <div class="scene">
         <div class="bloom"></div>
         <div class="gl"></div>
         <svg viewBox="0 0 1000 1500" preserveAspectRatio="none" aria-hidden="true">
@@ -481,6 +484,7 @@
           </svg></div>
         <div class="doorhead"></div><div class="doorsill"></div>
         <div class="spill"></div>
+      </div>
       </div>
       <div class="flood" aria-hidden="true"></div>
       <div class="vign" aria-hidden="true"></div>
@@ -820,7 +824,14 @@
     // --- writes ---
     set(pct,'pct','textContent',Math.round(pr0*100)+'%');set(prog,'prog','--p',(pr0*100).toFixed(1)+'%');
     if(reduce)return;
-    if(y<heroH+vh){set(gateHero,'gp','--p',clamp(y/Math.max(1,heroH-vh),0,1).toFixed(3))}
+    if(y<heroH+vh){
+      var gp=clamp(y/Math.max(1,heroH-vh),0,1),
+          gd=clamp(gp/.4,0,1),                                   // doors swing open
+          gz=clamp((gp-.25)/.6,0,1),                             // walk forward through the doorway
+          gw=clamp((gp-.55)/.22,0,1),                            // step into the light
+          ge=clamp((gp-.86)/.14,0,1);                            // light fades and the site appears
+      set(gateHero,'gp','--p',gp.toFixed(3));set(gateHero,'gd','--d',gd.toFixed(3));set(gateHero,'gz','--z',gz.toFixed(3));set(gateHero,'gw','--w',gw.toFixed(3));set(gateHero,'ge','--e',ge.toFixed(3));
+    }
     if(rr.top<vh&&rr.bottom>0)set(reel,'rs','--s',(.88+.12*clamp(1-(rr.top/(vh*.9)),0,1)).toFixed(3));
     if(sr.top<vh&&sr.bottom>0){
       var sp=clamp((vh*.85-sr.top)/(sr.height*.9),0,1),lit=Math.floor(sp*words.length*1.05);
