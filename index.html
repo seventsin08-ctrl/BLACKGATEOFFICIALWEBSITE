@@ -83,36 +83,60 @@
   .js .rv{opacity:0;filter:blur(8px);transform:translateY(24px);transition:opacity .9s var(--ease),filter .9s var(--ease),transform .9s var(--ease)}
   .js .rv.in{opacity:1;filter:none;transform:none}
 
-  /* ---------- top bar ---------- */
-  .top{position:absolute;left:0;right:0;top:0;z-index:20}
-  .top .container{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;text-decoration:none}
-  .logo span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#3a3a3a,#161616);border:1px solid var(--line-2)}
-  .logo svg{width:19px;height:19px}
-  .logo em{font-style:normal;font-weight:300;color:var(--muted)}
+  /* ---------- hero: framed panel with 3D exploded logo ---------- */
+  .hero{position:relative;height:100vh;min-height:640px;padding:12px;isolation:isolate}
+  .panel{position:relative;height:100%;border-radius:28px;overflow:hidden;border:1px solid var(--line);
+    background:radial-gradient(70% 80% at 70% 45%,#3a3a3c 0%,#1d1d1f 45%,#0b0b0c 100%)}
+  .panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 30%)}
+  .hero-in{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:22px clamp(18px,3.4vw,44px);pointer-events:none;will-change:filter,opacity,transform}
+  .hero-in a,.hero-in button{pointer-events:auto}
+  .h-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .wordlogo{font-weight:500;letter-spacing:.18em;font-size:clamp(14px,1.5vw,18px);line-height:1.25;text-decoration:none;text-transform:uppercase}
+  .wordlogo span{display:flex;justify-content:space-between;gap:30px}
+  .h-nav{display:none;gap:clamp(18px,3vw,44px);font-size:13px;padding-top:4px}
+  .h-nav a{text-decoration:none;color:#d6d6d6}.h-nav a:hover{color:#fff}
+  @media (min-width:860px){.h-nav{display:flex}}
+  .ulink{font-size:13px;text-decoration:none;padding-bottom:3px;border-bottom:1px solid currentColor;white-space:nowrap}
+  .ulink:hover{color:#fff;box-shadow:0 8px 14px -10px rgba(255,255,255,.6)}
+  .h-mid{position:relative;display:grid;align-content:center}
+  .h-count{font-size:12px;letter-spacing:.08em;color:#cfcfcf}
+  .h-copy{max-width:min(660px,100%)}
+  .hero h1{font-size:clamp(26px,3.1vw,42px);line-height:1.1;font-weight:500;letter-spacing:.02em;text-transform:uppercase;margin-top:14px}
+  .hero .lead{color:#cfcfcf;font-size:13.5px;font-weight:500;margin-top:16px;max-width:30ch}
+  .slash{font-size:22px;font-weight:300;color:#d6d6d6;margin-top:26px}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .hero .actions .btn{min-height:40px;padding:9px 18px;font-size:13px}
+  .h-side{position:absolute;right:0;bottom:8%;max-width:280px;font-size:12px;line-height:1.7;color:#cfcfcf;display:none}
+  .h-side .ulink{display:inline-block;margin-top:16px;color:#fff}
+  .dots2{position:absolute;right:32%;top:46%;display:none;gap:5px}
+  .dots2 i{width:4px;height:4px;border-radius:50%;background:#fff;display:block}
+  @media (min-width:980px){.h-side{display:block}.dots2{display:flex}}
+  .h-bot{display:flex;align-items:center;gap:clamp(40px,12vw,150px);font-size:13px;color:#d6d6d6}
+  .h-bot button,.h-bot a{background:none;border:0;padding:6px 0;display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+  .h-bot svg{width:14px;height:14px}
+  .h-bot .scroll svg{animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateY(4px)}}
+  .h-bot .copied{color:#fff}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;height:100vh;min-height:700px;overflow:hidden;isolation:isolate}
-  .waves{position:absolute;inset:0;z-index:-2;width:100%;height:100%;transform-origin:50% 80%;will-change:transform}
-  .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(60% 45% at 50% 40%,rgba(0,0,0,.85) 20%,transparent 75%),linear-gradient(180deg,transparent 72%,#000)}
-  .hero-in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 18px 150px;will-change:filter,opacity,transform}
-  .hero h1{font-size:clamp(38px,6.6vw,80px);line-height:1.02;font-weight:700;letter-spacing:-.045em;margin-top:22px;max-width:18ch;
-    background:linear-gradient(180deg,#fff 40%,#9a9a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .lead{color:var(--muted);margin-top:18px;max-width:46ch;font-size:clamp(15px,1.6vw,17px)}
-  .proof{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:13px;color:#d0d0d0;text-align:left}
-  .proof .seal{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#2a2a2a,#0f0f0f);border:1px solid var(--line-2)}
-  .proof .seal svg{width:22px;height:22px}
-  .proof b{font-size:15px;display:block;line-height:1.2;color:#fff}
-  .proof .stars{letter-spacing:2px}
-  .hero .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
-  .beacon{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);display:grid;place-items:center;z-index:-1}
-  .beacon .tile{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;position:relative;z-index:2;
-    background:linear-gradient(180deg,#3b3b3b,#111);border:1px solid rgba(255,255,255,.25);box-shadow:0 0 0 8px rgba(255,255,255,.03),0 0 60px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.25);animation:float 6s ease-in-out infinite}
-  .beacon .tile svg{width:38px;height:38px}
-  .beacon .floor{position:absolute;top:58px;width:420px;max-width:90vw;height:60px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);filter:blur(6px)}
-  @keyframes float{50%{transform:translateY(-8px)}}
-  @media (max-height:780px),(max-width:600px){.beacon{display:none}}
+  /* 3D stage */
+  .stage{position:absolute;z-index:1;left:58%;top:50%;width:0;height:0;perspective:1100px;pointer-events:none}
+  .rig{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+  .part{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+  .ex{position:absolute;transform-style:preserve-3d}
+  .ex svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .ring{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:4px solid #cfcfcf;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+  .glow3d{position:absolute;left:58%;top:52%;width:min(70vw,720px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:0;
+    background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent 70%);pointer-events:none}
+  @media (max-width:979px){
+    .hero{height:auto;min-height:100svh}
+    .panel{min-height:calc(100svh - 24px)}
+    .hero-in{position:relative;min-height:calc(100svh - 24px)}
+    .h-mid{align-content:end;padding-top:96vw}
+    .stage{left:50%;top:max(250px,33%);transform:scale(.82)}
+    .glow3d{left:50%;top:30%;width:110vw}
+    .h-bot{display:none}
+    .hero-in{padding-bottom:84px}
+  }
 
   /* ---------- made-for grid ---------- */
   .madefor{padding:10px 0 20px}
@@ -383,30 +407,40 @@
   <symbol id="i-move" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></symbol>
 </svg>
 
-<header class="top">
-  <div class="container">
-    <a class="logo" href="#top" aria-label="BlackGate home"><span aria-hidden="true"><svg><use href="#bg-logo"/></svg></span>BlackGate <em>Studio</em></a>
-    <a class="btn btn-white" href="#contact" style="min-height:38px;padding:9px 18px">Contact me</a>
-  </div>
-</header>
-
 <main id="main">
 
-  <!-- ===== HERO ===== -->
+  <!-- ===== HERO (3D exploded logo) ===== -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <svg class="waves" id="waves" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-    <div class="beacon" aria-hidden="true"><div class="tile"><svg><use href="#bg-logo"/></svg></div><div class="floor"></div></div>
-    <div class="hero-in" id="hero-in">
-      <span class="eyebrow"><i>✦</i>Serving small businesses across the Philippines</span>
-      <h1 id="hero-title">Websites, Apps &amp; Tools Small Businesses Can Afford</h1>
-      <p class="lead">BlackGate builds low-cost custom websites, apps and tools. See a free sample first, then decide.</p>
-      <div class="proof">
-        <span class="seal" aria-hidden="true"><svg><use href="#bg-logo"/></svg></span>
-        <span><b>Free sample first</b><span class="stars" aria-hidden="true">★★★★★</span> budget-friendly &amp; negotiable</span>
-      </div>
-      <div class="actions">
-        <a class="btn btn-white" href="https://m.me/61597055002432" target="_blank" rel="noopener">Message me on Messenger<span class="sr-only"> (opens in a new tab)</span></a>
-        <a class="btn" href="#work">See samples <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="panel">
+      <div class="glow3d" aria-hidden="true"></div>
+      <div class="stage" id="stage" aria-hidden="true"><div class="rig" id="rig"></div></div>
+      <div class="hero-in" id="hero-in">
+        <div class="h-top">
+          <a class="wordlogo" href="#top" aria-label="BlackGate Studio, home">BlackGate<span><b style="font-weight:500">/</b><b style="font-weight:500">Studio</b></span></a>
+          <nav class="h-nav" aria-label="Quick links"><a href="#work">Work,</a><a href="#services">Services,</a><a href="#pricing">Pricing,</a></nav>
+          <a class="ulink" href="#contact">Get a free sample?</a>
+        </div>
+        <div class="h-mid">
+          <p class="h-count" aria-hidden="true">01 / 05</p>
+          <div class="h-copy">
+            <h1 id="hero-title">Websites, Apps &amp; Tools<br>Small Businesses<br>Can Afford</h1>
+            <p class="lead">Low-cost custom builds for shops and people across the Philippines. See a free sample first.</p>
+            <p class="slash" aria-hidden="true">/</p>
+            <div class="actions">
+              <a class="btn btn-white" href="https://m.me/61597055002432" target="_blank" rel="noopener">Message me<span class="sr-only"> on Messenger (opens in a new tab)</span></a>
+              <a class="btn" href="#work">See samples <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+          <span class="dots2" aria-hidden="true"><i></i><i></i></span>
+          <div class="h-side">
+            <p>At the heart of BlackGate is one builder who makes every site by hand. Budget-friendly, negotiable prices, and you see it working before you pay anything.</p>
+            <a class="ulink" href="#work">See all samples</a>
+          </div>
+        </div>
+        <div class="h-bot">
+          <button type="button" id="share"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3" stroke="currentColor" stroke-width="1.6"/></svg><span>Share</span></button>
+          <a class="scroll" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>Scroll</a>
+        </div>
       </div>
     </div>
   </section>
@@ -661,14 +695,54 @@
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
 
-  /* ---- hero line tunnel ---- */
-  var svg=document.getElementById('waves'),NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'g');
-  for(var i=0;i<38;i++){
-    var y=30+i*13,o=(0.06+0.26*Math.pow(1-i/38,1.3)).toFixed(3),d='M -60 '+y+' C 330 '+(y-10)+', 380 '+(520+i*3)+', 600 '+(640+i*1.2);
-    for(var s=0;s<2;s++){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#fff');p.setAttribute('stroke-opacity',o);p.setAttribute('stroke-width','1');
-      if(s)p.setAttribute('transform','translate(1200 0) scale(-1 1)');g.appendChild(p)}
+  /* ---- hero 3D exploded logo (pure CSS 3D, transforms only) ---- */
+  var rig=document.getElementById('rig'),stage=document.getElementById('stage');
+  var SH='M32 3 57 11v18c0 17-11 27-25 32C18 56 7 46 7 29V11Z',BP='M23 46V26a8 8 0 0 1 16 0v1a4.5 4.5 0 0 1 0 9a5 5 0 0 1 0 10H23';
+  function extrude(size,layers,depth,draw){
+    var ex=document.createElement('div');ex.className='ex';ex.style.width=ex.style.height=size+'px';ex.style.left=ex.style.top=(-size/2)+'px';
+    for(var i=0;i<layers;i++){var z=-depth/2+i*depth/(layers-1);
+      ex.insertAdjacentHTML('beforeend','<svg viewBox="0 0 64 64" style="transform:translateZ('+z.toFixed(1)+'px)">'+draw(i,layers)+'</svg>')}
+    return ex;
   }
-  svg.appendChild(g);
+  function part(ex){var p=document.createElement('div');p.className='part';p.appendChild(ex);rig.appendChild(p);return p}
+  var big=window.innerWidth<980?150:230;
+  // glass cap
+  var cap=part(extrude(big,4,20,function(i,n){var f=i===n-1;return '<path d="'+SH+'" fill="rgba(255,255,255,'+(f?.10:.035)+')" stroke="rgba(255,255,255,'+(f?.95:.4)+')" stroke-width="'+(f?1.4:2.4)+'" stroke-linejoin="round"/>'+(f?'<path d="M32 9 51 15v13c0 12-8 20-19 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8"/>':'')}));
+  // glowing B core
+  var core=part(extrude(big*.62,5,28,function(i,n){var f=i===n-1;return '<rect x="6" y="6" width="52" height="52" rx="12" fill="'+(f?'#f4f4f4':(i>n-3?'#cfcfcf':'#9b9b9b'))+'" stroke="'+(f?'none':'#9b9b9b')+'" stroke-width="3"/>'+(f?'<rect x="6.5" y="6.5" width="51" height="51" rx="11.5" fill="none" stroke="#fff" stroke-width="1"/><path d="M24 45V27a7 7 0 0 1 14 0v1a4 4 0 0 1 0 8a4.5 4.5 0 0 1 0 9H24" fill="none" stroke="#0b0b0b" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 30.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#0b0b0b"/>':'')}));
+  core.firstChild.style.filter='drop-shadow(0 0 22px rgba(255,255,255,.25))';
+  // spring
+  var spring=document.createElement('div');spring.className='ex';spring.style.width=spring.style.height='120px';spring.style.left=spring.style.top='-60px';
+  spring.innerHTML='<svg viewBox="0 0 64 64"><ellipse cx="32" cy="8.0" rx="13" ry="4.2" fill="none" stroke="#e6e6e6" stroke-width="2.6"/><ellipse cx="32" cy="14.6" rx="13" ry="4.2" fill="none" stroke="#bdbdbd" stroke-width="2.6"/><ellipse cx="32" cy="21.2" rx="13" ry="4.2" fill="none" stroke="#e6e6e6" stroke-width="2.6"/><ellipse cx="32" cy="27.8" rx="13" ry="4.2" fill="none" stroke="#bdbdbd" stroke-width="2.6"/><ellipse cx="32" cy="34.4" rx="13" ry="4.2" fill="none" stroke="#e6e6e6" stroke-width="2.6"/><ellipse cx="32" cy="41.0" rx="13" ry="4.2" fill="none" stroke="#bdbdbd" stroke-width="2.6"/><ellipse cx="32" cy="47.6" rx="13" ry="4.2" fill="none" stroke="#e6e6e6" stroke-width="2.6"/><ellipse cx="32" cy="54.2" rx="13" ry="4.2" fill="none" stroke="#bdbdbd" stroke-width="2.6"/></svg>';
+  var spr=part(spring);
+  // black base
+  var base=part(extrude(big*1.05,5,30,function(i,n){var f=i===n-1;return '<path d="'+SH+'" fill="'+(f?'#161616':'#1f1f1f')+'" stroke="'+(f?'#7a7a7a':'#3c3c3c')+'" stroke-width="'+(f?1.2:3)+'" stroke-linejoin="round"/>'+(f?'<path d="M32 10 50 16v13c0 12-8 20-18 24" fill="none" stroke="#2e2e2e" stroke-width="2"/>':'')}));
+  // rest positions along a diagonal, like an exploded product view
+  var k=big/230,P=[
+    {el:cap,x:120,y:-200,z:30,rx:-8,ry:18,rz:12,bob:0},
+    {el:core,x:30,y:-40,z:60,rx:4,ry:-14,rz:-6,bob:1.3},
+    {el:spr,x:-40,y:80,z:20,rx:0,ry:0,rz:-30,bob:2.4},
+    {el:base,x:-120,y:200,z:-10,rx:10,ry:-22,rz:-8,bob:3.1}];
+  var mx=0,my=0,cmx=0,cmy=0,explode=1,heroVisible=true,t0=performance.now();
+  window.addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
+  function draw3d(now){
+    var t=(now-t0)/1000;
+    cmx+=(mx-cmx)*.06;cmy+=(my-cmy)*.06;
+    var spin=reduce?0:Math.sin(t*.35)*22;
+    rig.style.transform='rotateX('+(-10-cmy*16).toFixed(2)+'deg) rotateY('+(spin+cmx*30).toFixed(2)+'deg) rotateZ(-14deg)';
+    P.forEach(function(p){var b=reduce?0:Math.sin(t*1.1+p.bob)*8;
+      p.el.style.transform='translate3d('+(p.x*k*explode).toFixed(1)+'px,'+(p.y*k*explode+b).toFixed(1)+'px,'+(p.z*explode).toFixed(1)+'px) rotateX('+p.rx+'deg) rotateY('+(p.ry+(reduce?0:Math.sin(t*.6+p.bob)*10)).toFixed(1)+'deg) rotateZ('+p.rz+'deg)'});
+  }
+  function loop(now){if(heroVisible)draw3d(now);requestAnimationFrame(loop)}
+  if(reduce)draw3d(performance.now());else requestAnimationFrame(loop);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting},{threshold:0}).observe(document.getElementById('top'));
+
+  // share button
+  document.getElementById('share').addEventListener('click',function(){
+    var b=this,lab=b.querySelector('span'),data={title:'BlackGate',text:'Websites, apps and tools small businesses can afford',url:location.href.split('#')[0]};
+    if(navigator.share){navigator.share(data).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){lab.textContent='Link copied';b.classList.add('copied');setTimeout(function(){lab.textContent='Share';b.classList.remove('copied')},2000)})}
+  });
 
   /* ---- split headings into letters ---- */
   document.querySelectorAll('.split').forEach(function(el){
@@ -730,7 +804,7 @@
       set(heroIn,'ho','opacity',String(Math.max(0,1-hp*1.1)));
       set(heroIn,'hf','filter',bl?'blur('+bl+'px)':'none');
       set(heroIn,'ht','transform','translate3d(0,'+(-hp*60).toFixed(1)+'px,0) scale('+(1-hp*.05).toFixed(3)+')');
-      set(svg,'st','transform','translate3d(0,'+(y*.25).toFixed(1)+'px,0) scale('+(1+hp*.15).toFixed(3)+')');
+      explode=1+hp*.9;set(stage,'sg','opacity',String(Math.max(0,1-hp*.9)));
     }
     if(rr.top<vh&&rr.bottom>0)set(reel,'rs','--s',(.88+.12*clamp(1-(rr.top/(vh*.9)),0,1)).toFixed(3));
     if(sr.top<vh&&sr.bottom>0){
