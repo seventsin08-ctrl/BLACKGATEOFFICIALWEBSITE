@@ -496,10 +496,11 @@
   .orbits span:nth-child(3){width:min(1400px,180vw);aspect-ratio:1;border-color:rgba(255,255,255,.05);animation:orbit 40s linear infinite}
   .orbits b{position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
   @keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
-  .work-giant{position:absolute;left:0;right:0;bottom:18px;z-index:1;text-align:center;font-family:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;
+  .work-giant{position:absolute;left:0;right:0;bottom:-6px;z-index:1;text-align:center;font-family:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;
     font-size:clamp(48px,15.2vw,290px);line-height:.82;letter-spacing:.005em;text-transform:uppercase;color:#f2f2f2;white-space:nowrap;pointer-events:none;user-select:none}
-  .work .arc{position:relative;z-index:2;height:760px;margin-top:0;
-    -webkit-mask:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.35) 82%,transparent 97%);mask:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.35) 82%,transparent 97%)}
+  .work .arc{position:relative;z-index:2;height:820px;margin-top:0;
+    -webkit-mask:linear-gradient(180deg,#000 0,#000 86%,transparent 100%);mask:linear-gradient(180deg,#000 0,#000 86%,transparent 100%)}
+  .work .wcard{background:linear-gradient(180deg,#1b1b1c,#0b0b0b 70%);box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(255,255,255,.08)}
   .work .wcard{top:70px}
   .work .arc-track{top:30px}
   .work .arc-nav{margin-top:18px}
@@ -509,7 +510,7 @@
   .work-stage.hov .dc{opacity:1;transform:scale(1)}
   .work-stage.down .dc{transform:scale(.85)}
   .work-stage.on-link .dc{opacity:0;transform:scale(.4)}
-  @media (max-width:600px){.work .arc{height:600px}.work .wcard{top:50px}.work-giant{bottom:8px}}
+  @media (max-width:600px){.work .work-giant{position:relative;bottom:auto;margin-top:6px}.work .arc{height:500px}.work .wcard{top:50px}.work-giant{bottom:8px}}
   @media (prefers-reduced-motion:reduce){.stars i,.orbits span{animation:none}}
 </style>
 </head>
