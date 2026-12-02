@@ -98,10 +98,11 @@
   @media (min-width:860px){.h-nav{display:flex}}
   .ulink{font-size:13px;text-decoration:none;padding-bottom:3px;border-bottom:1px solid currentColor;white-space:nowrap}
   .ulink:hover{color:#fff;box-shadow:0 8px 14px -10px rgba(255,255,255,.6)}
-  .h-mid{position:relative;display:grid;align-content:center}
+  .h-mid{position:relative;display:grid;align-content:end;padding-bottom:2vh}
   .h-count{font-size:12px;letter-spacing:.08em;color:#cfcfcf}
   .h-copy{max-width:min(660px,100%)}
-  .hero h1{font-size:clamp(26px,3.1vw,42px);line-height:1.1;font-weight:500;letter-spacing:.02em;text-transform:uppercase;margin-top:14px}
+  .hero h1{font-size:clamp(26px,3vw,40px);line-height:1.15;font-weight:300;letter-spacing:.02em;text-transform:uppercase;margin-top:14px}
+  .hero h1 b{font-weight:700}
   .hero .lead{color:#cfcfcf;font-size:13.5px;font-weight:500;margin-top:16px;max-width:30ch}
   .slash{font-size:22px;font-weight:300;color:#d6d6d6;margin-top:26px}
   .hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -118,22 +119,37 @@
   @keyframes nudge{50%{transform:translateY(4px)}}
   .h-bot .copied{color:#fff}
 
-  /* 3D stage */
-  .stage{position:absolute;z-index:1;left:58%;top:50%;width:0;height:0;perspective:1100px;pointer-events:none}
-  .rig{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
-  .part{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
-  .ex{position:absolute;transform-style:preserve-3d}
-  .ex svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .ring{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:4px solid #cfcfcf;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
-  .glow3d{position:absolute;left:58%;top:52%;width:min(70vw,720px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:0;
-    background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent 70%);pointer-events:none}
+  /* hands (robot meets human) */
+  .hands{position:absolute;left:0;right:0;top:12%;height:46%;z-index:1;pointer-events:none}
+  .hand{position:absolute;top:0;height:100%;width:46%;will-change:transform}
+  .hand svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .hand.robot{left:-3%}
+  .hand.human{right:-3%}
+  .spark{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;opacity:0;will-change:transform,opacity}
+  .spark::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#fff 0,rgba(255,255,255,.75) 14%,rgba(255,255,255,.18) 42%,transparent 70%)}
+  .spark::after{content:"";position:absolute;inset:-40px;background:conic-gradient(from 0deg,transparent 0 8%,rgba(255,255,255,.35) 9%,transparent 10% 33%,rgba(255,255,255,.3) 34%,transparent 35% 58%,rgba(255,255,255,.35) 59%,transparent 60% 83%,rgba(255,255,255,.28) 84%,transparent 85%);
+    -webkit-mask:radial-gradient(closest-side,transparent 30%,#000 45%,transparent 75%);mask:radial-gradient(closest-side,transparent 30%,#000 45%,transparent 75%);animation:rays 6s linear infinite}
+  @keyframes rays{to{transform:rotate(360deg)}}
+  .pulse{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1.5px solid #fff;opacity:0;pointer-events:none}
+  .touch .pulse{animation:pulse 1.6s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.4);opacity:.9}100%{transform:scale(4.5);opacity:0}}
+  .hint{position:absolute;left:50%;top:calc(12% + 46% + 6px);transform:translateX(-50%);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8c8c8c;transition:opacity .4s;z-index:2;white-space:nowrap}
+  .touch ~ .hint,.hint.off{opacity:0}
+  .glow3d{position:absolute;left:50%;top:35%;width:min(80vw,820px);aspect-ratio:2/1;transform:translate(-50%,-50%);border-radius:50%;z-index:0;
+    background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent 72%);pointer-events:none}
+  .brandmark{position:absolute;right:0;bottom:6%;display:none;text-align:right;letter-spacing:.32em;font-size:18px;font-weight:500;text-transform:uppercase}
+  .brandmark small{display:block;font-size:9px;letter-spacing:.5em;color:#9a9a9a;margin-top:4px}
+  @media (min-width:980px){.brandmark{display:block}}
   @media (max-width:979px){
     .hero{height:auto;min-height:100svh}
     .panel{min-height:calc(100svh - 24px)}
     .hero-in{position:relative;min-height:calc(100svh - 24px)}
-    .h-mid{align-content:end;padding-top:96vw}
-    .stage{left:50%;top:max(250px,33%);transform:scale(.82)}
-    .glow3d{left:50%;top:30%;width:110vw}
+    .h-mid{align-content:end;padding-top:48vw}
+    .hands{top:10%;height:auto;aspect-ratio:2.1/1}
+    .hand{width:96%}.hand.robot{left:-49%}.hand.human{right:-49%}
+    .hint{top:calc(10% + 50vw)}
+    .spark{width:110px;height:110px;margin:-55px 0 0 -55px}
+    .glow3d{top:22%;width:120vw}
     .h-bot{display:none}
     .hero-in{padding-bottom:84px}
   }
@@ -413,7 +429,72 @@
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="panel">
       <div class="glow3d" aria-hidden="true"></div>
-      <div class="stage" id="stage" aria-hidden="true"><div class="rig" id="rig"></div></div>
+      <div class="hands" id="hands" aria-hidden="true">
+        <div class="hand robot" id="robot"><svg viewBox="0 0 700 300" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1b"/><stop offset=".22" stroke-opacity="1" stop-color="#e9e9e9"/><stop offset=".38" stop-color="#8a8a8a"/><stop offset=".62" stop-color="#2b2b2b"/><stop offset=".85" stop-color="#9c9c9c"/><stop offset="1" stop-color="#151515"/></linearGradient>
+              <linearGradient id="chrome2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".45" stop-color="#6e6e6e"/><stop offset="1" stop-color="#101010"/></linearGradient>
+              <radialGradient id="joint" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d9d9d9"/><stop offset=".35" stop-color="#3a3a3a"/><stop offset="1" stop-color="#050505"/></radialGradient>
+            </defs>
+            <g transform="rotate(7 350 150)">
+              <!-- forearm -->
+              <rect x="-460" y="96" width="750" height="92" rx="30" fill="url(#chrome)"/>
+              <rect x="-460" y="96" width="750" height="92" rx="30" fill="none" stroke="#000" stroke-opacity=".5"/>
+              <path d="M-250 106v72M-90 106v72" stroke="#000" stroke-opacity=".45" stroke-width="2"/><rect x="-170" y="90" width="40" height="104" rx="10" fill="url(#chrome2)" stroke="#000" stroke-opacity=".5"/>
+              <path d="M40 108v68M150 106v72" stroke="#000" stroke-opacity=".45" stroke-width="2"/>
+              <rect x="205" y="90" width="40" height="104" rx="10" fill="url(#chrome2)" stroke="#000" stroke-opacity=".5"/>
+              <circle cx="95" cy="120" r="4" fill="#111"/><circle cx="95" cy="164" r="4" fill="#111"/><circle cx="180" cy="120" r="4" fill="#111"/><circle cx="180" cy="164" r="4" fill="#111"/>
+              <path d="M60 184l10 22h24l8-22" fill="#141414" stroke="#555" stroke-width="1.5"/>
+              <!-- wrist -->
+              <ellipse cx="312" cy="142" rx="30" ry="42" fill="url(#joint)" stroke="#000"/>
+              <ellipse cx="312" cy="142" rx="14" ry="20" fill="none" stroke="#9a9a9a" stroke-opacity=".6"/>
+              <!-- palm -->
+              <path d="M330 108c40-10 90-8 120 0 10 3 14 12 14 22v34c0 12-6 22-18 26-36 8-80 8-114-2-10-3-16-12-16-22v-38c0-10 4-18 14-20z" fill="url(#chrome)" stroke="#000" stroke-opacity=".6"/>
+              <path d="M345 125h100M345 170h95" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+              <!-- curled fingers -->
+              <g fill="url(#chrome2)" stroke="#000" stroke-opacity=".6">
+                <g transform="translate(458 146) rotate(28)"><rect x="0" y="-9" width="46" height="18" rx="9"/><circle cx="48" cy="0" r="8" fill="url(#joint)"/><g transform="translate(48 0) rotate(62)"><rect x="0" y="-8" width="36" height="16" rx="8"/><circle cx="38" cy="0" r="7" fill="url(#joint)"/><g transform="translate(38 0) rotate(55)"><path d="M0-7h18c6 0 9 4 9 7s-3 7-9 7H0z"/></g></g></g>
+                <g transform="translate(452 166) rotate(40)"><rect x="0" y="-9" width="40" height="18" rx="9"/><circle cx="42" cy="0" r="8" fill="url(#joint)"/><g transform="translate(42 0) rotate(58)"><rect x="0" y="-8" width="32" height="16" rx="8"/><circle cx="34" cy="0" r="7" fill="url(#joint)"/><g transform="translate(34 0) rotate(55)"><path d="M0-7h16c6 0 9 4 9 7s-3 7-9 7H0z"/></g></g></g>
+                <g transform="translate(440 182) rotate(52)"><rect x="0" y="-8" width="34" height="16" rx="8"/><circle cx="36" cy="0" r="7" fill="url(#joint)"/><g transform="translate(36 0) rotate(56)"><rect x="0" y="-7" width="26" height="14" rx="7"/><g transform="translate(28 0) rotate(50)"><path d="M0-6h13c5 0 8 3 8 6s-3 6-8 6H0z"/></g></g></g>
+              </g>
+              <!-- thumb -->
+              <g fill="url(#chrome2)" stroke="#000" stroke-opacity=".6" transform="translate(410 186) rotate(58)"><rect x="0" y="-10" width="40" height="20" rx="10"/><circle cx="42" cy="0" r="8" fill="url(#joint)"/><g transform="translate(42 0) rotate(-32)"><path d="M0-9h26c7 0 10 5 10 9s-3 9-10 9H0z"/></g></g>
+              <!-- index finger (pointing) -->
+              <g fill="url(#chrome2)" stroke="#000" stroke-opacity=".6">
+                <rect x="462" y="112" width="70" height="22" rx="11"/>
+                <circle cx="536" cy="123" r="10" fill="url(#joint)"/>
+                <g transform="translate(536 123) rotate(6)"><rect x="6" y="-10" width="56" height="20" rx="10"/><circle cx="66" cy="0" r="9" fill="url(#joint)"/>
+                  <g transform="translate(66 0) rotate(8)"><path d="M6-9h36c9 0 14 5 14 9s-5 9-14 9H6z"/><path d="M14-3h24" stroke="#fff" stroke-opacity=".5"/></g></g>
+              </g>
+            </g>
+          </svg></div>
+        <div class="hand human" id="human"><svg viewBox="0 0 700 300" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dedede"/><stop offset=".35" stop-color="#b9b9b9"/><stop offset=".75" stop-color="#8a8a8a"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient>
+              <linearGradient id="skin2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfcfcf"/><stop offset=".6" stop-color="#8e8e8e"/><stop offset="1" stop-color="#5c5c5c"/></linearGradient>
+            </defs>
+            <g transform="rotate(-6 350 150)">
+              <!-- forearm and back of hand -->
+              <path d="M1200 90L700 98C600 100 540 106 470 112C424 116 380 122 340 132C318 138 306 150 310 164C314 180 334 190 362 194C402 200 452 200 492 198C532 196 572 204 612 206L1200 216Z" fill="url(#skin)"/>
+              <path d="M520 116c40 6 90 6 150 0M560 196c50-4 100-2 160 2" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="6"/>
+              <path d="M470 112c-10 30-10 60 2 86" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="3"/>
+              <!-- curled fingers hanging down -->
+              <g fill="url(#skin2)" stroke="#000" stroke-opacity=".18" stroke-width="1.5">
+                <path d="M392 182c-14 10-22 34-20 58 1 14 12 20 22 14 8-6 8-26 14-44 4-12 2-26-16-28z"/>
+                <path d="M356 178c-16 8-26 30-26 54 0 14 10 22 20 16 10-6 10-26 16-42 4-12 4-26-10-28z"/>
+                <path d="M322 168c-16 6-26 26-28 48-1 13 8 20 18 15 9-5 10-23 16-37 5-12 6-24-6-26z"/>
+              </g>
+              <!-- thumb tucked under -->
+              <path d="M420 190c-20 6-46 18-68 34-10 7-8 20 4 20 22 0 52-16 72-30 14-10 10-28-8-24z" fill="url(#skin2)" stroke="#000" stroke-opacity=".15" stroke-width="1.5"/>
+              <!-- index finger pointing -->
+              <path d="M345 133C280 130 180 132 90 136c-30 2-52 4-66 9-10 4-12 13-4 17 12 5 36 4 64 2 88-4 180-6 262-2 20 1 26-28-1-29z" fill="url(#skin)" stroke="#000" stroke-opacity=".15" stroke-width="1.5"/>
+              <path d="M210 136c2 6 2 12 0 18M120 139c2 5 2 10 0 15" stroke="#000" stroke-opacity=".18" stroke-width="2" fill="none"/>
+              <path d="M40 145c8-2 18-2 26 0" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none"/>
+            </g>
+          </svg></div>
+        <div class="spark" id="spark"><span class="pulse"></span></div>
+      </div>
+      <p class="hint" id="hint" aria-hidden="true">Move to the middle</p>
       <div class="hero-in" id="hero-in">
         <div class="h-top">
           <a class="wordlogo" href="#top" aria-label="BlackGate Studio, home">BlackGate<span><b style="font-weight:500">/</b><b style="font-weight:500">Studio</b></span></a>
@@ -423,19 +504,15 @@
         <div class="h-mid">
           <p class="h-count" aria-hidden="true">01 / 05</p>
           <div class="h-copy">
-            <h1 id="hero-title">Websites, Apps &amp; Tools<br>Small Businesses<br>Can Afford</h1>
-            <p class="lead">Low-cost custom builds for shops and people across the Philippines. See a free sample first.</p>
+            <h1 id="hero-title"><span class="thin">Make your</span> <b>business</b><br><span class="thin">work for you</span></h1>
+            <p class="lead">Low-cost websites, apps and tools for small businesses across the Philippines. See a free sample first.</p>
             <p class="slash" aria-hidden="true">/</p>
             <div class="actions">
               <a class="btn btn-white" href="https://m.me/61597055002432" target="_blank" rel="noopener">Message me<span class="sr-only"> on Messenger (opens in a new tab)</span></a>
               <a class="btn" href="#work">See samples <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
-          <span class="dots2" aria-hidden="true"><i></i><i></i></span>
-          <div class="h-side">
-            <p>At the heart of BlackGate is one builder who makes every site by hand. Budget-friendly, negotiable prices, and you see it working before you pay anything.</p>
-            <a class="ulink" href="#work">See all samples</a>
-          </div>
+          <p class="brandmark" aria-hidden="true">BlackGate<small>Studio</small></p>
         </div>
         <div class="h-bot">
           <button type="button" id="share"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3" stroke="currentColor" stroke-width="1.6"/></svg><span>Share</span></button>
@@ -695,47 +772,37 @@
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
 
-  /* ---- hero 3D exploded logo (pure CSS 3D, transforms only) ---- */
-  var rig=document.getElementById('rig'),stage=document.getElementById('stage');
-  var SH='M32 3 57 11v18c0 17-11 27-25 32C18 56 7 46 7 29V11Z',BP='M23 46V26a8 8 0 0 1 16 0v1a4.5 4.5 0 0 1 0 9a5 5 0 0 1 0 10H23';
-  function extrude(size,layers,depth,draw){
-    var ex=document.createElement('div');ex.className='ex';ex.style.width=ex.style.height=size+'px';ex.style.left=ex.style.top=(-size/2)+'px';
-    for(var i=0;i<layers;i++){var z=-depth/2+i*depth/(layers-1);
-      ex.insertAdjacentHTML('beforeend','<svg viewBox="0 0 64 64" style="transform:translateZ('+z.toFixed(1)+'px)">'+draw(i,layers)+'</svg>')}
-    return ex;
+  /* ---- hero hands: they reach for each other as the cursor nears the middle ---- */
+  var handsEl=document.getElementById('hands'),robot=document.getElementById('robot'),human=document.getElementById('human'),
+      spark=document.getElementById('spark'),hint=document.getElementById('hint'),heroEl=document.getElementById('top'),stage=handsEl;
+  var hTarget=0,hCur=0,spread=0,heroVisible=true,lastT=performance.now(),touching=false,tapHold=0;
+  var canHover=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  heroEl.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse')return;
+    var dx=Math.abs(e.clientX-innerWidth/2)/(innerWidth/2);
+    hTarget=clamp(1-dx*1.25,0,1);
+  },{passive:true});
+  heroEl.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hTarget=0});
+  heroEl.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){tapHold=performance.now()+2200;hint.classList.add('off')}});
+  if(!canHover)hint.textContent='Tap to connect';
+  var handsW=handsEl.offsetWidth;window.addEventListener('resize',function(){handsW=handsEl.offsetWidth});
+  function drawHands(now){
+    var dt=Math.min(64,now-lastT);lastT=now;
+    var t=hTarget;
+    if(!canHover){t=now<tapHold?1:(.45+.45*Math.sin(now/1400))}
+    if(reduce)t=.85;
+    hCur+=(t-hCur)*(1-Math.pow(.88,dt/16.7));
+    var w=handsW,maxShift=w*(canHover?.082:.07),pull=spread*w*.18;
+    var e=hCur*hCur*(3-2*hCur);
+    robot.style.transform='translate3d('+(e*maxShift-pull).toFixed(1)+'px,'+(-e*4).toFixed(1)+'px,0) rotate('+(e*-2).toFixed(2)+'deg)';
+    human.style.transform='translate3d('+(-e*maxShift+pull).toFixed(1)+'px,'+(-e*4).toFixed(1)+'px,0) rotate('+(e*2).toFixed(2)+'deg)';
+    var so=clamp((e-.78)/.2,0,1)*(1-spread);
+    spark.style.opacity=so.toFixed(3);spark.style.transform='scale('+(.4+so*.8).toFixed(3)+')';
+    var tch=e>.96&&spread<.2;if(tch!==touching){touching=tch;handsEl.classList.toggle('touch',tch);if(tch&&canHover)hint.classList.add('off')}
   }
-  function part(ex){var p=document.createElement('div');p.className='part';p.appendChild(ex);rig.appendChild(p);return p}
-  var big=window.innerWidth<980?150:230;
-  // glass cap
-  var cap=part(extrude(big,4,20,function(i,n){var f=i===n-1;return '<path d="'+SH+'" fill="rgba(255,255,255,'+(f?.10:.035)+')" stroke="rgba(255,255,255,'+(f?.95:.4)+')" stroke-width="'+(f?1.4:2.4)+'" stroke-linejoin="round"/>'+(f?'<path d="M32 9 51 15v13c0 12-8 20-19 24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8"/>':'')}));
-  // glowing B core
-  var core=part(extrude(big*.62,5,28,function(i,n){var f=i===n-1;return '<rect x="6" y="6" width="52" height="52" rx="12" fill="'+(f?'#f4f4f4':(i>n-3?'#cfcfcf':'#9b9b9b'))+'" stroke="'+(f?'none':'#9b9b9b')+'" stroke-width="3"/>'+(f?'<rect x="6.5" y="6.5" width="51" height="51" rx="11.5" fill="none" stroke="#fff" stroke-width="1"/><path d="M24 45V27a7 7 0 0 1 14 0v1a4 4 0 0 1 0 8a4.5 4.5 0 0 1 0 9H24" fill="none" stroke="#0b0b0b" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 30.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#0b0b0b"/>':'')}));
-  core.firstChild.style.filter='drop-shadow(0 0 22px rgba(255,255,255,.25))';
-  // spring
-  var spring=document.createElement('div');spring.className='ex';spring.style.width=spring.style.height='120px';spring.style.left=spring.style.top='-60px';
-  spring.innerHTML='<svg viewBox="0 0 64 64"><ellipse cx="32" cy="8.0" rx="13" ry="4.2" fill="none" stroke="#e6e6e6" stroke-width="2.6"/><ellipse cx="32" cy="14.6" rx="13" ry="4.2" fill="none" stroke="#bdbdbd" stroke-width="2.6"/><ellipse cx="32" cy="21.2" rx="13" ry="4.2" fill="none" stroke="#e6e6e6" stroke-width="2.6"/><ellipse cx="32" cy="27.8" rx="13" ry="4.2" fill="none" stroke="#bdbdbd" stroke-width="2.6"/><ellipse cx="32" cy="34.4" rx="13" ry="4.2" fill="none" stroke="#e6e6e6" stroke-width="2.6"/><ellipse cx="32" cy="41.0" rx="13" ry="4.2" fill="none" stroke="#bdbdbd" stroke-width="2.6"/><ellipse cx="32" cy="47.6" rx="13" ry="4.2" fill="none" stroke="#e6e6e6" stroke-width="2.6"/><ellipse cx="32" cy="54.2" rx="13" ry="4.2" fill="none" stroke="#bdbdbd" stroke-width="2.6"/></svg>';
-  var spr=part(spring);
-  // black base
-  var base=part(extrude(big*1.05,5,30,function(i,n){var f=i===n-1;return '<path d="'+SH+'" fill="'+(f?'#161616':'#1f1f1f')+'" stroke="'+(f?'#7a7a7a':'#3c3c3c')+'" stroke-width="'+(f?1.2:3)+'" stroke-linejoin="round"/>'+(f?'<path d="M32 10 50 16v13c0 12-8 20-18 24" fill="none" stroke="#2e2e2e" stroke-width="2"/>':'')}));
-  // rest positions along a diagonal, like an exploded product view
-  var k=big/230,P=[
-    {el:cap,x:120,y:-200,z:30,rx:-8,ry:18,rz:12,bob:0},
-    {el:core,x:30,y:-40,z:60,rx:4,ry:-14,rz:-6,bob:1.3},
-    {el:spr,x:-40,y:80,z:20,rx:0,ry:0,rz:-30,bob:2.4},
-    {el:base,x:-120,y:200,z:-10,rx:10,ry:-22,rz:-8,bob:3.1}];
-  var mx=0,my=0,cmx=0,cmy=0,explode=1,heroVisible=true,t0=performance.now();
-  window.addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
-  function draw3d(now){
-    var t=(now-t0)/1000;
-    cmx+=(mx-cmx)*.06;cmy+=(my-cmy)*.06;
-    var spin=reduce?0:Math.sin(t*.35)*22;
-    rig.style.transform='rotateX('+(-10-cmy*16).toFixed(2)+'deg) rotateY('+(spin+cmx*30).toFixed(2)+'deg) rotateZ(-14deg)';
-    P.forEach(function(p){var b=reduce?0:Math.sin(t*1.1+p.bob)*8;
-      p.el.style.transform='translate3d('+(p.x*k*explode).toFixed(1)+'px,'+(p.y*k*explode+b).toFixed(1)+'px,'+(p.z*explode).toFixed(1)+'px) rotateX('+p.rx+'deg) rotateY('+(p.ry+(reduce?0:Math.sin(t*.6+p.bob)*10)).toFixed(1)+'deg) rotateZ('+p.rz+'deg)'});
-  }
-  function loop(now){if(heroVisible)draw3d(now);requestAnimationFrame(loop)}
-  if(reduce)draw3d(performance.now());else requestAnimationFrame(loop);
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting},{threshold:0}).observe(document.getElementById('top'));
+  function loop(now){if(heroVisible)drawHands(now);requestAnimationFrame(loop)}
+  requestAnimationFrame(loop);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting},{threshold:0}).observe(heroEl);
 
   // share button
   document.getElementById('share').addEventListener('click',function(){
@@ -804,7 +871,7 @@
       set(heroIn,'ho','opacity',String(Math.max(0,1-hp*1.1)));
       set(heroIn,'hf','filter',bl?'blur('+bl+'px)':'none');
       set(heroIn,'ht','transform','translate3d(0,'+(-hp*60).toFixed(1)+'px,0) scale('+(1-hp*.05).toFixed(3)+')');
-      explode=1+hp*.9;set(stage,'sg','opacity',String(Math.max(0,1-hp*.9)));
+      spread=hp;set(stage,'sg','opacity',String(Math.max(0,1-hp*.9)));
     }
     if(rr.top<vh&&rr.bottom>0)set(reel,'rs','--s',(.88+.12*clamp(1-(rr.top/(vh*.9)),0,1)).toFixed(3));
     if(sr.top<vh&&sr.bottom>0){
