@@ -24,7 +24,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M32 7 54 14v16c0 15-10 24-22 29C20 54 10 45 10 30V14Z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M24 45V27a7 7 0 0 1 14 0v1a4 4 0 0 1 0 8a4.5 4.5 0 0 1 0 9H24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&family=Anton&display=swap" rel="stylesheet">
 
 <style>
   :root{
@@ -483,6 +483,34 @@
     -webkit-mask:linear-gradient(180deg,#000 50%,transparent 75%);mask:linear-gradient(180deg,#000 50%,transparent 75%)}
   @media (max-width:700px){.em-marks span:nth-child(2),.em-marks span:nth-child(3){display:none}}
   @media (prefers-reduced-motion:reduce){.em-dust{display:none}}
+
+  /* ---------- work: space + giant headline + floating cards ---------- */
+  .work-stage{position:relative;margin-top:24px;isolation:isolate}
+  .stars{position:absolute;inset:-60px 0 0;overflow:hidden;pointer-events:none;z-index:0}
+  .stars i{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;box-shadow:1275px 523px 0 0px rgba(255,255,255,0.73),1723px 1085px 0 0px rgba(255,255,255,0.75),1589px 510px 0 0px rgba(255,255,255,0.79),231px 761px 0 1px rgba(255,255,255,0.77),779px 208px 0 0px rgba(255,255,255,0.26),443px 835px 0 0px rgba(255,255,255,0.36),1776px 797px 0 0px rgba(255,255,255,0.71),147px 284px 0 1px rgba(255,255,255,0.33),3px 10px 0 0px rgba(255,255,255,0.71),339px 340px 0 0px rgba(255,255,255,0.44),407px 419px 0 0px rgba(255,255,255,0.81),1414px 403px 0 1px rgba(255,255,255,0.43),739px 849px 0 0px rgba(255,255,255,0.81),540px 133px 0 0px rgba(255,255,255,0.43),1235px 6px 0 0px rgba(255,255,255,0.29),727px 626px 0 1px rgba(255,255,255,0.67),378px 985px 0 1px rgba(255,255,255,0.67),116px 524px 0 0px rgba(255,255,255,0.82),732px 827px 0 0px rgba(255,255,255,0.58),857px 749px 0 1px rgba(255,255,255,0.60),18px 927px 0 0px rgba(255,255,255,0.67),1277px 402px 0 0px rgba(255,255,255,0.70),1678px 946px 0 0px rgba(255,255,255,0.56),1074px 513px 0 1px rgba(255,255,255,0.31),1532px 752px 0 0px rgba(255,255,255,0.27),186px 426px 0 0px rgba(255,255,255,0.56),742px 303px 0 0px rgba(255,255,255,0.42),1438px 188px 0 0px rgba(255,255,255,0.66),627px 363px 0 0px rgba(255,255,255,0.63),1476px 633px 0 1px rgba(255,255,255,0.35),99px 165px 0 1px rgba(255,255,255,0.27),1516px 704px 0 0px rgba(255,255,255,0.52),863px 298px 0 0px rgba(255,255,255,0.84),1307px 67px 0 1px rgba(255,255,255,0.45),424px 267px 0 0px rgba(255,255,255,0.63),1613px 847px 0 0px rgba(255,255,255,0.35),763px 305px 0 0px rgba(255,255,255,0.76),603px 289px 0 1px rgba(255,255,255,0.80),1270px 346px 0 1px rgba(255,255,255,0.83),1410px 650px 0 1px rgba(255,255,255,0.41),962px 826px 0 0px rgba(255,255,255,0.32),1683px 1089px 0 0px rgba(255,255,255,0.63),1022px 693px 0 0px rgba(255,255,255,0.30),557px 1055px 0 0px rgba(255,255,255,0.29),1628px 728px 0 0px rgba(255,255,255,0.71),744px 575px 0 1px rgba(255,255,255,0.41),1414px 601px 0 0px rgba(255,255,255,0.64),1189px 23px 0 1px rgba(255,255,255,0.58),513px 667px 0 0px rgba(255,255,255,0.53),1672px 1024px 0 0px rgba(255,255,255,0.46),1319px 707px 0 1px rgba(255,255,255,0.46),1726px 353px 0 1px rgba(255,255,255,0.84),684px 1061px 0 0px rgba(255,255,255,0.57),340px 406px 0 0px rgba(255,255,255,0.81),977px 579px 0 0px rgba(255,255,255,0.68),1495px 853px 0 0px rgba(255,255,255,0.62),1189px 1057px 0 1px rgba(255,255,255,0.43),1132px 554px 0 0px rgba(255,255,255,0.37),1201px 903px 0 0px rgba(255,255,255,0.38),1404px 369px 0 0px rgba(255,255,255,0.84),463px 339px 0 0px rgba(255,255,255,0.79),226px 649px 0 0px rgba(255,255,255,0.54),1122px 73px 0 1px rgba(255,255,255,0.53),778px 147px 0 0px rgba(255,255,255,0.39),765px 1px 0 0px rgba(255,255,255,0.49),570px 839px 0 0px rgba(255,255,255,0.66),1120px 765px 0 0px rgba(255,255,255,0.58),617px 194px 0 0px rgba(255,255,255,0.58),695px 600px 0 0px rgba(255,255,255,0.74),858px 838px 0 0px rgba(255,255,255,0.53),321px 783px 0 1px rgba(255,255,255,0.82),272px 186px 0 0px rgba(255,255,255,0.74),1355px 1px 0 1px rgba(255,255,255,0.31),1158px 288px 0 0px rgba(255,255,255,0.63),1155px 769px 0 1px rgba(255,255,255,0.51),463px 1010px 0 0px rgba(255,255,255,0.54),1450px 777px 0 1px rgba(255,255,255,0.83),325px 532px 0 0px rgba(255,255,255,0.55),850px 40px 0 0px rgba(255,255,255,0.82),629px 1007px 0 0px rgba(255,255,255,0.34),48px 249px 0 1px rgba(255,255,255,0.40),81px 279px 0 1px rgba(255,255,255,0.26),1090px 560px 0 0px rgba(255,255,255,0.81),1601px 75px 0 0px rgba(255,255,255,0.54),1728px 316px 0 0px rgba(255,255,255,0.43),1245px 972px 0 0px rgba(255,255,255,0.26),258px 615px 0 0px rgba(255,255,255,0.57),688px 607px 0 0px rgba(255,255,255,0.53),739px 271px 0 0px rgba(255,255,255,0.25),1133px 933px 0 0px rgba(255,255,255,0.78),1117px 391px 0 0px rgba(255,255,255,0.51),1653px 875px 0 1px rgba(255,255,255,0.77),1722px 789px 0 1px rgba(255,255,255,0.49),1744px 402px 0 0px rgba(255,255,255,0.53),1552px 135px 0 0px rgba(255,255,255,0.75),1422px 886px 0 0px rgba(255,255,255,0.64),967px 636px 0 0px rgba(255,255,255,0.35),1423px 1019px 0 0px rgba(255,255,255,0.57),871px 99px 0 0px rgba(255,255,255,0.69),547px 174px 0 0px rgba(255,255,255,0.65),52px 682px 0 1px rgba(255,255,255,0.84),829px 996px 0 0px rgba(255,255,255,0.32),250px 448px 0 0px rgba(255,255,255,0.68),275px 599px 0 1px rgba(255,255,255,0.34),1250px 379px 0 1px rgba(255,255,255,0.73),137px 436px 0 0px rgba(255,255,255,0.58),1352px 776px 0 0px rgba(255,255,255,0.42),1169px 242px 0 1px rgba(255,255,255,0.78),275px 20px 0 1px rgba(255,255,255,0.30),1403px 1002px 0 1px rgba(255,255,255,0.46);animation:twinkle 6s ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.55}to{opacity:1}}
+  .orbits{position:absolute;left:50%;top:52%;width:0;height:0;z-index:0;pointer-events:none}
+  .orbits span{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(255,255,255,.09);transform:translate(-50%,-50%)}
+  .orbits span:nth-child(1){width:min(620px,86vw);aspect-ratio:1}
+  .orbits span:nth-child(2){width:min(1000px,130vw);aspect-ratio:1;border-color:rgba(255,255,255,.06)}
+  .orbits span:nth-child(3){width:min(1400px,180vw);aspect-ratio:1;border-color:rgba(255,255,255,.05);animation:orbit 40s linear infinite}
+  .orbits b{position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+  @keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .work-giant{position:absolute;left:0;right:0;bottom:18px;z-index:1;text-align:center;font-family:"Anton","Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;
+    font-size:clamp(48px,15.2vw,290px);line-height:.82;letter-spacing:.005em;text-transform:uppercase;color:#f2f2f2;white-space:nowrap;pointer-events:none;user-select:none}
+  .work .arc{position:relative;z-index:2;height:760px;margin-top:0;
+    -webkit-mask:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.35) 82%,transparent 97%);mask:linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.35) 82%,transparent 97%)}
+  .work .wcard{top:70px}
+  .work .arc-track{top:30px}
+  .work .arc-nav{margin-top:18px}
+  /* cursor: small, inverts what is under it so text stays readable */
+  .work-stage .drag-cursor{z-index:5;width:78px;height:78px;margin:-39px 0 0 -39px;mix-blend-mode:difference}
+  .work-stage .dc{font:400 11px/1 var(--mono2);letter-spacing:.16em;text-transform:uppercase}
+  .work-stage.hov .dc{opacity:1;transform:scale(1)}
+  .work-stage.down .dc{transform:scale(.85)}
+  .work-stage.on-link .dc{opacity:0;transform:scale(.4)}
+  @media (max-width:600px){.work .arc{height:600px}.work .wcard{top:50px}.work-giant{bottom:8px}}
+  @media (prefers-reduced-motion:reduce){.stars i,.orbits span{animation:none}}
 </style>
 </head>
 <body>
@@ -782,9 +810,14 @@
       <h2 class="h-sec split" id="work-title">Explore My Latest Work<br>Across Industries</h2>
       <p class="p-sec rv">Online stores, booking pages and apps for managing stock. Drag the cards and open any live demo.</p>
     </div>
-    <div class="arc" id="arc" aria-roledescription="carousel" aria-label="Sample projects">
-      <div class="arc-track" aria-hidden="true"></div>
-      <div class="drag-cursor" id="drag" aria-hidden="true"><span class="dc">DRAG</span></div>
+    <div class="work-stage">
+      <div class="stars" aria-hidden="true"><i></i></div>
+      <div class="orbits" aria-hidden="true"><span></span><span></span><span><b></b></span></div>
+      <p class="work-giant" aria-hidden="true">What's inside</p>
+      <div class="arc" id="arc" aria-roledescription="carousel" aria-label="Sample projects">
+        <div class="arc-track" aria-hidden="true"></div>
+      </div>
+      <div class="drag-cursor" id="drag" aria-hidden="true"><span class="dc">Drag</span></div>
     </div>
     <div class="arc-nav">
       <button type="button" id="prev" aria-label="Previous project"><svg style="transform:scaleX(-1)" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -1070,7 +1103,7 @@
     {n:'Ngiti Dental',d:'A dental clinic where patients pick a dentist, date and time online.',u:'https://demo-ngiti-dental-clinic.onrender.com/',sc:'#f6fbfa',ac:'#0f766e'},
     {n:'Tahanan Rentals',d:'Apartment and house listings with filters, saved units and viewing requests.',u:'https://demo-tahanan-rentals.onrender.com/',sc:'#fbf7f2',ac:'#c2410c'}
   ];
-  var arc=document.getElementById('arc'),drag=document.getElementById('drag');
+  var arc=document.getElementById('arc'),drag=document.getElementById('drag'),stageEl=document.querySelector('.work-stage');
   var cards=projects.map(function(p,i){
     var c=document.createElement('article');c.className='wcard';c.setAttribute('role','group');c.setAttribute('aria-roledescription','slide');c.setAttribute('aria-label',(i+1)+' of '+projects.length+': '+p.n);
     c.innerHTML='<div class="in"><div class="live" aria-hidden="true"><span><svg><use href="#i-live"/></svg></span><span>Live Now</span></div><h3></h3><p></p>'+
@@ -1097,12 +1130,12 @@
   arc.tabIndex=0;
   arc.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(Math.round(target)+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(Math.round(target)-1);e.preventDefault()}});
   var down=false,sx=0,sp0=0,moved=false;
-  arc.addEventListener('pointerdown',function(e){if(e.button!==0)return;down=true;moved=false;sx=e.clientX;sp0=target;arc.classList.add('down')});
+  arc.addEventListener('pointerdown',function(e){if(e.button!==0)return;down=true;moved=false;sx=e.clientX;sp0=target;arc.classList.add('down');stageEl.classList.add('down')});
   window.addEventListener('pointermove',function(e){
-    if(arc.classList.contains('hov')){var r=arc.getBoundingClientRect();drag.style.transform='translate3d('+(e.clientX-r.left)+'px,'+(e.clientY-r.top)+'px,0)'}
+    if(stageEl.classList.contains('hov')){var r=stageEl.getBoundingClientRect();drag.style.transform='translate3d('+(e.clientX-r.left)+'px,'+(e.clientY-r.top)+'px,0)';stageEl.classList.toggle('on-link',!!(e.target.closest&&e.target.closest('a,button')))}
     if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>5)moved=true;
     target=sp0-dx/(window.innerWidth<600?220:320);kick()});
-  window.addEventListener('pointerup',function(){if(!down)return;down=false;arc.classList.remove('down');go(Math.round(target))});
+  window.addEventListener('pointerup',function(){if(!down)return;down=false;arc.classList.remove('down');stageEl.classList.remove('down');go(Math.round(target))});
 
   // auto-rotate every few seconds; pauses on hover, focus, drag, when off screen, or with the pause button
   var playBtn=document.getElementById('play'),userPaused=reduce,hovering=false,focused=false,onScreen=false;
@@ -1113,8 +1146,8 @@
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){onScreen=es[0].isIntersecting},{threshold:.3}).observe(arc);else onScreen=true;
   setInterval(function(){if(!userPaused&&!hovering&&!focused&&!down&&onScreen&&!document.hidden)go(Math.round(target)+1)},3800);
   arc.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation()}},true);
-  arc.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')arc.classList.add('hov')});
-  arc.addEventListener('pointerleave',function(){arc.classList.remove('hov')});
+  arc.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;var r=stageEl.getBoundingClientRect();drag.style.transform='translate3d('+(e.clientX-r.left)+'px,'+(e.clientY-r.top)+'px,0)';stageEl.classList.add('hov')});
+  arc.addEventListener('pointerleave',function(){stageEl.classList.remove('hov')});
   arc.addEventListener('dragstart',function(e){e.preventDefault()});
   layout();
 
