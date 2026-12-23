@@ -513,6 +513,15 @@
   .work-stage.on-link .dc{opacity:0;transform:scale(.4)}
   @media (max-width:600px){.work .work-giant{position:relative;bottom:auto;margin-top:6px}.work .arc{height:500px}.work .wcard{top:50px}.work-giant{bottom:8px}}
   @media (prefers-reduced-motion:reduce){.stars i,.orbits span{animation:none}}
+  .official-apps{padding:80px 0;border-top:1px solid var(--line);scroll-margin-top:28px}
+  .official-app-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding:18px;margin-top:24px}
+  .official-app-art{width:100%;height:auto;display:block;border-radius:12px;aspect-ratio:1440 / 590;object-fit:cover}
+  .official-app-copy{display:grid;gap:12px;padding:8px}
+  .official-app-copy h3{font-family:var(--serif);font-size:clamp(27px,4vw,43px);line-height:1.06;font-weight:500}
+  .official-app-copy p{color:var(--muted);max-width:45ch}
+  .official-app-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+  .official-app-links>a:not(.btn){min-height:44px;display:inline-flex;align-items:center;font-size:13px}
+  @media(max-width:700px){.official-apps{padding:56px 0}.official-app-card{grid-template-columns:1fr;gap:12px}.official-app-copy{padding:4px}}
 </style>
 </head>
 <body>
@@ -638,7 +647,7 @@
       <div class="hero-ui" id="hero-in">
         <div class="h-top">
           <a class="wordlogo" href="#top" aria-label="BlackGate Studio, home">BlackGate<span><b style="font-weight:500">/</b><b style="font-weight:500">Studio</b></span></a>
-          <nav class="h-nav" aria-label="Quick links"><a href="#work">Work,</a><a href="#services">Services,</a><a href="#pricing">Pricing,</a></nav>
+          <nav class="h-nav" aria-label="Quick links"><a href="#work">Work,</a><a href="#official-apps">Apps,</a><a href="#services">Services,</a><a href="#pricing">Pricing,</a></nav>
           <a class="ulink" href="#contact">Get a free sample?</a>
         </div>
         <div class="h-bottom">
@@ -839,6 +848,25 @@
     </div>
   </section>
 
+  <section class="official-apps" id="official-apps" aria-labelledby="official-apps-title">
+    <div class="container">
+      <h2 class="h-sec" id="official-apps-title">BlackGate Official Apps</h2>
+      <article class="card official-app-card" aria-labelledby="blankcanvas-app-title">
+        <img class="official-app-art" width="1440" height="590" loading="lazy"
+          src="https://raw.githubusercontent.com/seventsin08-ctrl/BLANK-CANVA-S/main/docs/screenshots/blankcanvas-banner.jpg"
+          alt="BlankCanvas sketchbook preview with an olive branch illustration">
+        <div class="official-app-copy">
+          <h3 id="blankcanvas-app-title">BlankCanvas</h3>
+          <p>An offline 2D sketchbook for Android with brushes, layers, customizable canvases, and PNG and JPEG export.</p>
+          <div class="official-app-links">
+            <a class="btn btn-white" href="https://github.com/seventsin08-ctrl/BLANK-CANVA-S/releases/latest">Get the Android app</a>
+            <a href="https://github.com/seventsin08-ctrl/BLANK-CANVA-S/blob/main/LEGAL.md">Terms &amp; privacy</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- ===== STATEMENT ===== -->
   <section class="statement" id="statement" aria-label="What BlackGate does">
     <div class="container">
@@ -971,6 +999,7 @@
     <a href="#top">Home <small>01</small></a>
     <a href="#studio">Studio <small>02</small></a>
     <a href="#work">Work <small>03</small></a>
+    <a href="#official-apps">Official apps</a>
     <a href="#services">Services <small>03</small></a>
     <a href="#how">How it works <small>04</small></a>
     <a href="#pricing">Pricing <small>05</small></a>
