@@ -25,6 +25,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="home.js" defer></script>
+  <script src="assets/motion-timing.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -70,12 +72,76 @@
       </div>
       <div class="showcase">
         <a class="hero-photo" href="https://demo-lilim-resort-booking.onrender.com/" target="_blank" rel="noopener" aria-label="Open the Lilim Resort booking demo in a new tab">
-          <img src="assets/lilim-concept.jpg" width="960" height="1200" fetchpriority="high" alt="Lilim Resort website concept on a laptop on a tropical terrace">
+          <span class="resort-scene">
+            <img src="assets/lilim-concept.jpg" width="960" height="1200" fetchpriority="high" alt="Lilim Resort website concept on a laptop on a tropical terrace">
+            <canvas class="pool" width="840" height="112" aria-hidden="true"></canvas>
+          </span>
         </a>
         <div class="shortcuts">
           <a class="pill light" href="https://demo-lilim-resort-booking.onrender.com/" target="_blank" rel="noopener">Try the demo <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           <a class="pill light" href="https://m.me/61597055002432"><svg class="icon" aria-hidden="true"><use href="#message"/></svg> Messenger</a>
         </div>
+        <div class="greeter">
+          <svg viewBox="0 0 250 260" class="visitor" aria-hidden="true">
+            <!-- The back arm and T-shirt extend past the right edge of the photograph. -->
+            <path fill="#252831" d="M186 116Q220 97 252 99L278 268H166L116 192Q103 168 126 148Z"/>
+            <path fill="#404550" d="M219 111L254 103V245Q221 178 156 149Z"/>
+            <path fill="#333741" d="M141 138Q187 116 217 109Q236 159 272 217L263 276H178L135 209Z"/>
+            <path fill="#22262e" d="M146 165L197 248L154 224Z"/>
+            <path fill="#f6aa82" d="M139 108L156 139C168 159 209 140 201 116L182 87Z"/>
+            <path fill="#d87959" d="M146 117L156 134Q183 131 191 100L178 84Z"/>
+            <path d="M153 140C164 162 212 145 205 114" fill="none" stroke="#1b1d24" stroke-width="6"/>
+            <path d="M153 143C169 164 210 145 209 115" fill="none" stroke="#5b606c" stroke-width="2"/>
+            <g class="visitor-head">
+              <g transform="rotate(-18 163 89)">
+                <path fill="#392320" d="M119 82Q108 59 112 43Q99 32 112 18Q114 27 130 17C145 4 173 0 184 19Q213 13 205 68L196 85Z"/>
+                <path fill="#663831" d="M113 33Q123 35 143 21Q160 9 177 18Q164 18 146 30Q126 43 113 33"/>
+                <ellipse cx="120" cy="80" rx="10" ry="14" fill="#f4a17c"/>
+                <ellipse cx="198" cy="80" rx="10" ry="14" fill="#f4a17c"/>
+                <path fill="#ffc19a" d="M121 51Q160 50 178 30Q181 40 193 49L194 82Q193 110 168 123Q158 128 146 121Q124 110 122 85Z"/>
+                <path fill="#ef946e" d="M191 49L194 80Q192 111 168 123Q159 127 150 123Q183 114 188 81Z"/>
+                <path d="M130 62Q139 56 146 60M166 58Q177 53 183 60" fill="none" stroke="#452622" stroke-width="4.5" stroke-linecap="round"/>
+                <g class="visitor-eyes" fill="#302328">
+                  <ellipse cx="139" cy="74" rx="4.2" ry="5.8"/>
+                  <ellipse cx="175" cy="73" rx="4.2" ry="5.8"/>
+                  <g fill="#fff"><circle cx="140" cy="72" r="1.35"/><circle cx="176" cy="71" r="1.35"/></g>
+                </g>
+                <path d="M155 76L152 86Q154 89 159 87" fill="none" stroke="#df865f" stroke-linecap="round" stroke-width="2.7"/>
+                <g fill="#f29477" opacity=".65">
+                  <ellipse cx="135" cy="87" rx="7.5" ry="3.7"/>
+                  <ellipse cx="180" cy="86" rx="7.5" ry="3.7"/>
+                </g>
+                <g class="visitor-smile">
+                  <path d="M143 96Q157 98 175 92Q172 112 158 111Q147 110 143 96" fill="#882e31"/>
+                  <path d="M143 96Q157 98 175 92L173 98Q158 103 145 101Z" fill="#fff"/>
+                  <path d="M151 108Q159 102 167 108Q159 114 151 108" fill="#f66c66"/>
+                </g>
+              </g>
+            </g>
+            <!-- Upper arm, forearm, and open hand have separate pivots. -->
+            <path d="M144 168L108 213" stroke="#ea916e" stroke-width="33" stroke-linecap="round"/>
+            <path d="M135 140Q114 145 96 185L135 209L168 167Q161 135 135 140" fill="#404550"/>
+            <path d="M98 179L139 203L134 211L93 187Z" fill="#262932"/>
+            <g class="visitor-arm">
+              <path d="M108 212Q84 187 69 144" stroke="#f8ab83" stroke-width="32" fill="none" stroke-linecap="round"/>
+              <path d="M107 213Q84 177 72 144" stroke="#ffc19a" stroke-width="23" fill="none" stroke-linecap="round"/>
+              <g class="visitor-hand">
+                <path fill="#ffc19a" d="M58 153C49 142 44 143 38 127L29 104C26 96 34 93 38 100L48 119L38 87C36 79 45 77 48 84L58 113L53 79C52 70 63 70 64 79L68 112L70 87C71 78 81 80 81 88L80 121C87 109 94 104 98 109C102 114 94 122 91 132Q87 146 79 153Z"/>
+                <path d="M80 121Q68 122 66 136M48 122Q54 121 59 125" stroke="#e38e66" fill="none" stroke-width="2.7" stroke-linecap="round"/>
+                <path class="wave-lines" d="M37 72Q27 77 22 89M30 61Q15 68 10 82" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+              </g>
+            </g>
+            <path fill="#fff" d="M200 166l19-7q5-2 7 3l3 7q1 4-2 7 6 2 7 6l2 5-18 7-2-6 12-5q-1-4-5-2l-13 5 4 10 22-8 2 6-23 9q-6 2-8-4Z"/>
+            <path fill="#333741" d="M208 170l10-4q4-1 4 3t-3 4l-9 4Z"/>
+          </svg>
+          <a class="speech" href="#contact">Get yours now! <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <button type="button" class="motion-toggle" aria-label="Pause animation" title="Pause animation" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+            <path class="play" d="M6 3l14 9-14 9z"/>
+          </svg>
+        </button>
       </div>
     </section>
 

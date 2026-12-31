@@ -143,7 +143,68 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
   height: 100%;
   border-radius: var(--radius);
 }
-.hero-photo img { object-position: 40% center; }
+.showcase, .hero-photo { overflow: hidden; border-radius: var(--radius); }
+.hero-photo:focus-visible { outline-offset: -5px; }
+.resort-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 45% 48%;
+}
+.hero-photo img { object-position: 40% center; border-radius: 0; }
+.pool { position: absolute; pointer-events: none; }
+.greeter {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: min(43%, 16rem);
+  pointer-events: none;
+  transform-origin: bottom right;
+  filter: drop-shadow(0 6px 10px #120a0438);
+}
+.visitor { display: block; width: 100%; }
+.visitor-head { transform-origin: 172px 121px; }
+.visitor-eyes { transform-origin: 157px 74px; }
+.visitor-smile { transform-origin: 157px 98px; }
+.visitor-arm { transform-origin: 108px 212px; }
+.visitor-hand { transform-origin: 69px 146px; }
+.speech {
+  position: absolute;
+  right: 98%;
+  bottom: 48%;
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  padding: .83em 1.12em;
+  white-space: nowrap;
+  pointer-events: auto;
+  border-radius: 1.55em 1.55em .25em 1.55em;
+  color: white;
+  background: var(--accent);
+  font-size: clamp(.8rem, 1.25vw, 1.12rem);
+  font-weight: 750;
+  letter-spacing: -.03em;
+  transform-origin: bottom right;
+  transition: background .2s;
+}
+.speech:hover, .speech:focus-visible { background: #982912; }
+.speech:focus-visible { outline-color: white; }
+.motion-toggle {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #151515ac;
+  border: 1px solid #ffffff80;
+  color: white;
+}
+.motion-toggle:hover { background: #161616; }
+.motion-toggle .play, .motion-toggle.paused .pause { display: none; }
+.motion-toggle.paused .play { display: block; }
 .shortcuts { position: absolute; top: clamp(1.5rem, 2.75vw, 2.45rem); inset-inline: 5%; gap: .6rem; justify-content: center; }
 .shortcuts .pill { min-height: 2.8rem; font-size: .84rem; padding: .7rem 1.25rem; box-shadow: 0 3px 18px #0001; }
 
