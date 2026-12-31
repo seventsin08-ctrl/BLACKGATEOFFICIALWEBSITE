@@ -83,6 +83,37 @@
       <div class="intro">
         <header>
           <a class="brand" href="#top" aria-label="BlackGate home"><img src="assets/blackgate.jpg" width="160" height="160" alt="">BlackGate</a>
+          <div class="cat-space" aria-hidden="true">
+            <div class="cat">
+              <svg viewBox="0 0 120 80" fill="#09090b">
+                <defs>
+                  <g id="paw">
+                    <ellipse rx="14" ry="16"/>
+                    <g fill="#f4a69b">
+                      <ellipse rx="6" ry="4.5" cy="-2"/>
+                      <circle cx="-7" cy="5" r="2.3"/><circle cy="8" r="2.6"/><circle cx="7" cy="5" r="2.3"/>
+                    </g>
+                  </g>
+                </defs>
+                <g class="cat-paws" visibility="hidden">
+                  <path stroke="#09090b" fill="none" stroke-width="23" stroke-linecap="round"/>
+                  <path stroke="#09090b" fill="none" stroke-width="23" stroke-linecap="round"/>
+                  <use href="#paw"/><use href="#paw"/>
+                </g>
+                <path class="cat-head" d="M2 -4Q5 47 31 79Q42 71 50 58Q60 60 70 58Q78 71 89 79Q115 47 118 -4Z"/>
+                <g class="cat-eyes" fill="white">
+                  <ellipse cx="39" cy="28" rx="9.5" ry="14"/>
+                  <ellipse cx="81" cy="28" rx="9.5" ry="14"/>
+                  <g class="cat-gaze" fill="#09090b">
+                    <ellipse cx="39" cy="28" rx="4.6" ry="8"/>
+                    <ellipse cx="81" cy="28" rx="4.6" ry="8"/>
+                  </g>
+                </g>
+                <path d="M94 20L103 16M94 26L104 28" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.8"/>
+              </svg>
+              <span>meow</span>
+            </div>
+          </div>
           <button class="menu" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
           <nav id="main-nav" aria-label="Main">
             <a href="#services">Websites</a>

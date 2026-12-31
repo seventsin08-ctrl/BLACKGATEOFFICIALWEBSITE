@@ -1,3 +1,150 @@
+// The cat stays in the gap between the brand and navigation.
+(() => {
+  const cat = document.querySelector('.cat');
+  if (!cat) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const gaze = cat.querySelector('.cat-gaze');
+  const paws = cat.querySelector('.cat-paws');
+  const arms = paws.querySelectorAll('path');
+  const feet = paws.querySelectorAll('use');
+  const menu = document.querySelector('.menu');
+  let visible = false, awake = false, hiding = false;
+  let pointer = null, frame = 0, lastTime = 0;
+  let chatTimer, hideTimer, returnTimer, bubbleTimer;
+  const pose = {x: 0, y: 0, reach: 0, side: 0, depth: 0};
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+  function track(time) {
+    frame = 0;
+    const box = cat.getBoundingClientRect();
+    if (!box.width) return;
+    const unit = box.width / 120;
+    const x = pointer ? pointer.x - box.left - box.width / 2 : 0;
+    const y = pointer ? pointer.y - box.top - 28 * unit : 0;
+    const distance = Math.hypot(x, y);
+    const near = pointer ? clamp((2.1 - distance / box.width) / 1.75, 0, 1) : 0;
+    const dt = lastTime ? Math.min(time - lastTime, 60) : 16;
+    lastTime = time;
+    let moving = false;
+    function follow(key, goal, speed) {
+      const diff = goal - pose[key];
+      if (Math.abs(diff) < .002) pose[key] = goal;
+      else {
+        pose[key] += diff * (1 - Math.exp(-dt / speed));
+        moving = true;
+      }
+      return pose[key];
+    }
+    const divisor = Math.max(distance, 13 * unit);
+    const eyeX = follow('x', x / divisor * 4.5, 54);
+    const eyeY = follow('y', y / divisor * 5.5, 54);
+    gaze.setAttribute('transform', 'translate(' + eyeX + ' ' + eyeY + ')');
+
+    // Curve both forelegs toward the pointer, leading with the nearer paw.
+    const reach = follow('reach', near * near * (3 - 2 * near), 105);
+    const side = follow('side', clamp(x / (unit * 58), -1, 1), 95);
+    const depth = follow('depth', clamp(y / (unit * 70), 0, 1), 95);
+    const extended = reach > .08;
+    paws.setAttribute('visibility', extended ? 'visible' : 'hidden');
+    cat.classList.toggle('reaching', reach > .46);
+    if (extended) {
+      const limit = cat.parentElement.clientWidth / (2 * unit) - 14;
+      arms.forEach((arm, i) => {
+        const sign = i ? 1 : -1;
+        const lead = side * sign;
+        const start = 60 + 43 * sign;
+        const spread = 56 - depth * 40 + lead * 25;
+        const end = 60 + sign * clamp(34 + (spread - 34) * reach, 12, limit);
+        const bottom = 6 + reach * (81 + depth * 18 + lead * 16);
+        const bend = 60 + sign * Math.min(limit, 38 + reach * 44);
+        arm.setAttribute('d', 'M' + start + ' -14 Q' + bend + ' ' + bottom * .64 + ' ' + end + ' ' + bottom);
+        feet[i].setAttribute('transform', 'translate(' + end + ' ' + bottom + ') rotate(' + (bend - end) * .7 + ')');
+      });
+    }
+    if (moving) frame = requestAnimationFrame(track);
+    else lastTime = 0;
+  }
+
+  function update() {
+    if (awake && !hiding && !frame) frame = requestAnimationFrame(track);
+  }
+  function release() {
+    pointer = null;
+    update();
+  }
+  function resetPose() {
+    cancelAnimationFrame(frame);
+    frame = lastTime = 0;
+    for (const key in pose) pose[key] = 0;
+    gaze.removeAttribute('transform');
+    cat.classList.remove('reaching');
+    paws.setAttribute('visibility', 'hidden');
+  }
+  function scheduleMeow() {
+    chatTimer = setTimeout(() => {
+      if (!hiding && menu.getAttribute('aria-expanded') !== 'true') {
+        cat.classList.add('talking');
+        bubbleTimer = setTimeout(() => cat.classList.remove('talking'), 2300);
+      }
+      scheduleMeow();
+    }, Math.random() < .5 ? 20000 : 40000);
+  }
+  function scheduleHide() {
+    hideTimer = setTimeout(() => {
+      hiding = true;
+      cat.classList.remove('talking');
+      cat.classList.add('hiding');
+      resetPose();
+      returnTimer = setTimeout(() => {
+        hiding = false;
+        cat.classList.remove('hiding');
+        update();
+      }, 1500 + Math.random() * 3000);
+      scheduleHide();
+    }, 45000 + Math.random() * 10000);
+  }
+  function sync() {
+    const active = visible && !document.hidden && !reduced.matches;
+    if (active === awake) return;
+    awake = active;
+    cat.classList.toggle('awake', awake);
+    if (awake) {
+      scheduleMeow();
+      scheduleHide();
+      update();
+    } else {
+      [chatTimer, hideTimer, returnTimer, bubbleTimer].forEach(id => clearTimeout(id));
+      cat.classList.remove('hiding', 'talking');
+      hiding = false;
+      resetPose();
+    }
+  }
+  document.addEventListener('pointermove', event => {
+    pointer = {x: event.clientX, y: event.clientY};
+    update();
+  }, {passive: true});
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') {
+      pointer = {x: event.clientX, y: event.clientY};
+      update();
+    }
+  }, {passive: true});
+  document.addEventListener('pointerup', event => {
+    if (event.pointerType === 'touch') release();
+  });
+  document.addEventListener('pointercancel', release);
+  document.documentElement.addEventListener('pointerleave', release);
+  window.addEventListener('blur', release);
+  window.addEventListener('scroll', update, {passive: true});
+  window.addEventListener('resize', update);
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(cat);
+})();
+
 (() => {
   const hero = document.querySelector('.showcase');
   const greeter = hero.querySelector('.greeter');
