@@ -66,7 +66,12 @@ img { max-width: 100%; height: auto; display: block; object-fit: cover; }
 .light, .controls button { background: #fff; color: var(--ink); }
 .simple:hover, nav a:hover, .legal:hover { text-decoration: underline; text-underline-offset: .28em; }
 .brand { font-size: 1.35rem; gap: .35rem; font-weight: 800; letter-spacing: -.055em; }
-.brand .icon { width: 1.42em; height: 1.42em; }
+.brand img {
+  width: 2.3em;
+  height: 2.3em;
+  margin: -.4em -.4em -.4em -.58em;
+  mix-blend-mode: multiply;
+}
 .pad { padding: clamp(3rem, 5vw, 4.6rem) var(--inset); }
 .panel, .intro {
   border-radius: var(--radius);
@@ -90,7 +95,7 @@ header, nav, footer, .actions, .shortcuts, .controls, .gallery-footer {
   flex-wrap: wrap;
 }
 header, footer, .gallery-footer { justify-content: space-between; gap: .75rem; }
-header { position: relative; z-index: 2; }
+header { position: relative; }
 .menu { display: none; }
 nav { gap: clamp(.8rem, 1.7vw, 1.65rem); font-size: .855rem; font-weight: 550; }
 nav a { padding-block: .7rem; }
@@ -255,6 +260,7 @@ footer p { font-size: .84rem; }
   .menu:not([hidden]) { display: block; padding: .65rem 1.1rem; font-size: .9rem; min-height: 44px; }
   header.enhanced nav {
     position: absolute;
+    z-index: 2;
     top: calc(100% + .5rem);
     inset-inline: 0;
     padding: .85rem 1.2rem;
