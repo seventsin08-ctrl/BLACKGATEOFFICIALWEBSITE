@@ -6,7 +6,93 @@
   const pool = hero.querySelector('.pool');
   const context = pool.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const cast = document.querySelector('.contact-cast');
+  if (cast) setupCast(cast);
   if (!hero.animate || typeof blackGateTiming === 'undefined') return;
+
+  function setupCast(stage) {
+    // Each pair shares a spot. Times are seconds into a repeating scene.
+    const duration = 14;
+    const spots = [
+      ['.faq-guide svg', 1.45, '.renter', 7.5],
+      ['.bakery', .7, '.dentist', 8.9],
+      ['.spa', 2.1, '.laundry', 8.2],
+      ['.beach', .7, '.tracker', 7.5],
+      ['.visitor', 0, '.grocer', 6.35]
+    ];
+    const effects = [];
+    let visible = false;
+
+    function loop(element, frames, delay = 0) {
+      const animation = element.animate(frames, {
+        delay: delay * 1000, duration: duration * 1000, iterations: Infinity, fill: 'both'
+      });
+      animation.pause();
+      effects.push(animation);
+    }
+
+    function addPerson(selector, spot, enter, next) {
+      // Reuse the actual gallery artwork and its gestures, without links or labels.
+      const person = document.querySelector(selector).cloneNode(true);
+      person.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+      if (selector === '.faq-guide svg') {
+        person.classList.add('guide');
+        person.querySelector(':scope > circle')?.remove();
+      }
+      const position = document.createElement('div');
+      position.style.setProperty('--spot', spot + 1);
+      position.append(person);
+      stage.append(position);
+
+      const below = 'translateY(116%) scale(.88)';
+      const up = 'translateY(0) scale(1)';
+      const stay = next - enter;
+      loop(position, [
+        {offset: 0, transform: below, easing: 'cubic-bezier(.17,.78,.25,1)'},
+        {offset: .42 / duration, transform: 'scale(.97,1.055)', easing: 'ease-in-out'},
+        {offset: .63 / duration, transform: 'scale(1.02,.985)', easing: 'ease-out'},
+        {offset: .81 / duration, transform: up},
+        {offset: (stay - .65) / duration, transform: up, easing: 'ease-in'},
+        {offset: (stay - .15) / duration, transform: below},
+        {offset: 1, transform: below}
+      ], enter);
+      if (selector === '.visitor' && typeof blackGateTiming !== 'undefined') {
+        for (const [part, curve] of [['arm', 'arm'], ['hand', 'wrist'], ['head', 'nod']]) {
+          const gesture = blackGateTiming[curve].map(frame => ({
+            ...frame, offset: (.3 + frame.offset * 10) / duration
+          }));
+          loop(person.querySelector('.visitor-' + part), [
+            {transform: 'rotate(0deg)', offset: 0}, ...gesture,
+            {transform: 'rotate(0deg)', offset: 1}
+          ]);
+        }
+      }
+    }
+
+    function refreshCast() {
+      const running = visible && !document.hidden && !reduced.matches;
+      stage.classList.toggle('in-view', running);
+      for (const effect of effects) {
+        if (reduced.matches) effect.cancel();
+        else if (running) effect.play();
+        else effect.pause();
+      }
+    }
+
+    for (const row of [0, 1]) {
+      spots.forEach(([first, start, second, swap], index) => {
+        if (row === 0) addPerson(first, index, start, swap);
+        else addPerson(second, index, swap, duration + start);
+      });
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refreshCast();
+    }).observe(stage);
+    reduced.addEventListener('change', refreshCast);
+    document.addEventListener('visibilitychange', refreshCast);
+    refreshCast();
+  }
 
   const animations = [];
   const greeting = [];

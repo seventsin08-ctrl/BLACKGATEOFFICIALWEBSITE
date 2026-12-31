@@ -469,6 +469,45 @@ details p { margin-bottom: 1.2rem; }
 #contact p { max-width: 37ch; margin-bottom: 1.4rem; }
 .chat-links { display: flex; flex-wrap: wrap; gap: .65rem; }
 .chat-links .pill { padding-inline: 1.2rem; }
+#contact > div { align-self: stretch; display: flex; flex-direction: column; }
+.contact-cast {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  width: min(100%, 38rem);
+  margin-block: auto;
+  padding-top: 1.5rem;
+  overflow: hidden;
+  pointer-events: none;
+  border-bottom: 2px solid #26292d26;
+}
+.contact-cast:empty { display: none; }
+.contact-cast > div {
+  aspect-ratio: 1 / 1.27;
+  width: 100%;
+  position: relative;
+  transform-origin: center bottom;
+}
+.contact-cast svg {
+  position: absolute;
+  bottom: -3%;
+  left: 50%;
+  height: 96%;
+  width: auto;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.contact-cast .visitor { left: 43%; }
+.contact-cast .guide { left: 54%; bottom: -7%; height: 93%; }
+.contact-cast .wave-lines { stroke: #514844; }
+.contact-cast:not(.in-view) * { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-cast > div { grid-row: 1; grid-column: var(--spot); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-cast { max-width: 27rem; row-gap: .5rem; }
+  .contact-cast > div { clip-path: inset(-5% -24% 0); }
+}
 form, label { display: grid; gap: .8rem; min-width: 0; }
 label { gap: .35rem; font-size: .9rem; font-weight: 550; }
 input, textarea, select {
