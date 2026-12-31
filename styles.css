@@ -272,6 +272,70 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
 .guest .spa-tilt { transform-origin: 110px 160px; }
 .guest .spa-hand { transform-origin: 50px 233px; }
 .guest .glint { transform-box: fill-box; transform-origin: center; }
+.guest-nod { transform-origin: 103px 146px; }
+.guest-blink { transform-origin: 103px 90px; }
+.keychain { transform-origin: 30px 141px; }
+.tooth { transform-origin: 60px 248px; }
+.stock-screen { transform-origin: 44px 240px; transform: rotate(-6deg); }
+.stock-bars { transform-origin: 51px 212px; }
+.stock-tick { transform-origin: 82px 162px; }
+@media (prefers-reduced-motion: no-preference) {
+  .guest-nod { animation: guest-nod 5.2s ease-in-out infinite; }
+  .renter .guest-nod { animation-delay: -1.6s; }
+  .dentist .guest-nod { animation-delay: -3s; }
+  .laundry .guest-nod { animation-delay: -4s; }
+  .tracker .guest-nod { animation-delay: -2s; }
+  .guest-blink { animation: guest-blink 3.7s ease-in-out infinite; }
+  .dentist .guest-blink { animation-delay: -1s; }
+  .tracker .guest-blink { animation-delay: -2.6s; }
+  .groceries { animation: guest-lift 5.2s ease-in-out infinite; }
+  .keychain { animation: key-swing 3.3s ease-in-out infinite; }
+  .tooth { animation: show-tooth 4.2s ease-in-out infinite; }
+  .fresh-folds { animation: guest-lift 4.3s ease-in-out -2s infinite; }
+  .suds { animation: bubble-rise 4s ease-out infinite; }
+  .suds:nth-child(2) { animation-delay: -1.6s; }
+  .suds:nth-child(3) { animation-delay: -2.8s; }
+  .stock-bars { animation: stock-update 4.4s ease-in-out infinite; }
+  .stock-tick { animation: stock-confirm 4.4s ease-in-out infinite; }
+}
+@keyframes guest-nod {
+  0%, 100% { transform: rotate(-4deg); }
+  36%, 53% { transform: translateY(3px) rotate(5deg); }
+  73% { transform: rotate(-1deg); }
+}
+@keyframes guest-blink {
+  0%, 74%, 80%, 100% { transform: none; }
+  77% { transform: scaleY(.08); }
+}
+@keyframes guest-lift {
+  0%, 100% { transform: none; }
+  38%, 48% { transform: translateY(-10px); }
+  77% { transform: translateY(-2px); }
+}
+@keyframes key-swing {
+  0%, 100% { transform: rotate(9deg); }
+  50% { transform: rotate(-16deg); }
+}
+@keyframes show-tooth {
+  0%, 100% { transform: translateY(5px) rotate(4deg); }
+  41%, 55% { transform: translateY(-10px) rotate(-5deg); }
+}
+@keyframes bubble-rise {
+  0% { opacity: 0; transform: translateY(7px); }
+  24% { opacity: 1; }
+  64% { opacity: .9; transform: translate(-6px, -27px); }
+  100% { opacity: 0; transform: translate(2px, -58px); }
+}
+@keyframes stock-update {
+  0%, 75%, 100% { transform: none; }
+  24% { transform: scaleY(.35); }
+  48% { transform: scaleY(1.05); }
+}
+@keyframes stock-confirm {
+  0%, 28%, 65%, 100% { transform: none; }
+  42% { transform: scale(.78); }
+  53% { transform: scale(1.18); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .beach-nod { animation: seaside-nod 5.4s ease-in-out infinite; }
   .toast { animation: coconut-toast 5.4s ease-in-out infinite; }
