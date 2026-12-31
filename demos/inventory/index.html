@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tindahan Tracker · Inventory app (Demo)</title>
-<meta name="description" content="Demo inventory app for small stores, made by BlackGate. Sample only.">
+<title>Tindahan Tracker · Free inventory app</title>
+<meta name="description" content="Free offline inventory app for small stores, made by BlackGate.">
 <meta name="theme-color" content="#0f766e">
-<meta property="og:title" content="Tindahan Tracker · Inventory app demo by BlackGate">
-<meta property="og:description" content="A sample stock tracker for sari-sari stores: add items, sell, restock and see low stock.">
+<meta property="og:title" content="Tindahan Tracker · Free inventory app by BlackGate">
+<meta property="og:description" content="A free stock tracker for sari-sari stores: add items, sell, restock and see low stock.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M16 26h32v22H16zM14 18h36l-2 8H16z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -90,7 +90,7 @@
 </style>
 </head>
 <body>
-<div class="demo-bar">This is a <b>demo app</b> made by BlackGate. Data stays only in your browser. <a href="https://blackgate-p6k1.onrender.com/">Get one for your business →</a></div>
+<div class="demo-bar" id="storage-note" role="status">Free to use. Your data stays in this browser on this device.</div>
 
 <div class="app">
   <header class="top">
@@ -99,7 +99,7 @@
   </header>
 
   <section class="stats" aria-label="Summary">
-    <div class="stat hl"><span>Sales today</span><b id="st-sales">₱0</b></div>
+    <div class="stat hl"><span>Total sales</span><b id="st-sales">₱0</b></div>
     <div class="stat"><span>Items</span><b id="st-items">0</b></div>
     <div class="stat warn"><span>Low or out of stock</span><b id="st-low">0</b></div>
     <div class="stat"><span>Stock value</span><b id="st-value">₱0</b></div>
@@ -144,12 +144,14 @@
       </section>
     </div>
   </div>
-  <p class="foot">Tindahan Tracker is a demo · App by <a href="https://blackgate-p6k1.onrender.com/">BlackGate</a></p>
+  <p class="foot">Free app by <a href="https://blackgate-p6k1.onrender.com/">BlackGate</a></p>
 </div>
 
 <script>
 (function(){
-  var KEY='tindahan-demo-v1', LOW=5;
+  const offline = location.protocol === 'file:';
+  const KEY = offline ? 'tindahan-inventory-v1' : 'tindahan-demo-v1';
+  const LOW = 5;
   var icons={Snacks:'🍪',Drinks:'🥤','Canned goods':'🥫',Toiletries:'🧼',Others:'📦'};
   var seed=function(){return {sales:0,log:[],items:[
     {id:1,name:'Instant noodles',cat:'Snacks',price:15,stock:24},
@@ -159,12 +161,27 @@
     {id:5,name:'Bar soap',cat:'Toiletries',price:35,stock:0},
     {id:6,name:'Potato chips',cat:'Snacks',price:20,stock:12},
     {id:7,name:'Corned beef',cat:'Canned goods',price:45,stock:8}]}};
-  var data;
-  try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  if(!data||!data.items)data=seed();
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+  const note = document.getElementById('storage-note');
+  const storageWarning = 'Browser storage is unavailable. Changes will be lost when you close this page.';
+  const initialData = () => offline ? {sales: 0, log: [], items: []} : seed();
+  let data;
+  try {
+    data = JSON.parse(localStorage.getItem(KEY));
+  } catch {
+    note.textContent = storageWarning;
+  }
+  if (!Array.isArray(data?.items)) data = initialData();
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch {
+      note.textContent = storageWarning;
+    }
+  }
+  save();
   var peso=function(n){return '₱'+Number(n).toLocaleString('en-PH',{minimumFractionDigits:0,maximumFractionDigits:2})};
-  var esc=function(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML};
+  var esc=function(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML.replaceAll('"', '&quot;')};
   var rows=document.getElementById('rows'),q=document.getElementById('q'),lowonly=document.getElementById('lowonly');
   function status(s){return s===0?'<span class="pill out">Out of stock</span>':s<=LOW?'<span class="pill low">Low</span>':'<span class="pill">OK</span>'}
   function log(t){var now=new Date().toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'});data.log.unshift([t,now]);data.log=data.log.slice(0,30)}
@@ -200,7 +217,15 @@
     data.items.unshift({id:Date.now(),name:name,cat:form.cat.value,price:price,stock:stock});
     log('Added <b>'+esc(name)+'</b>');save();form.reset();render();form.name.focus();
   });
-  document.getElementById('reset').addEventListener('click',function(){data=seed();save();render()});
+  const reset = document.getElementById('reset');
+  if (offline) reset.textContent = 'Clear inventory';
+  reset.addEventListener('click', () => {
+    const question = offline ? 'Clear all inventory, sales, and activity?' : 'Replace your current inventory and sales with sample data?';
+    if (!confirm(question)) return;
+    data = initialData();
+    save();
+    render();
+  });
   render();
 })();
 </script>

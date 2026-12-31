@@ -207,13 +207,15 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
 .controls button:disabled { opacity: .45; cursor: default; }
 
 /* Apps, estimates and inquiries */
-.apps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-bottom: 1.5rem; }
+.apps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .apps article { background: var(--paper); color: var(--ink); padding: 1rem; }
 .apps article:nth-child(even) { color: white; background: var(--ink); }
 .apps article:nth-child(even) p { color: #dedee0; }
 .apps img { width: 32%; border-radius: .85rem; aspect-ratio: .91; }
 .apps p { margin-top: .45rem; font-size: .91rem; }
-.legal { font-size: .8rem; margin-inline-start: .8rem; display: inline-block; }
+.apps .simple { margin-right: .85rem; }
+.legal { font-size: .8rem; display: inline-block; }
+.answers a { text-decoration: underline; text-underline-offset: .2em; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.2rem; counter-reset: step; }
 .steps li { counter-increment: step; border-top: 1px solid #c9cacc; padding-top: 1.5rem; }
 .steps h3::before { content: counter(step) "."; color: var(--accent); margin-right: .5rem; }
