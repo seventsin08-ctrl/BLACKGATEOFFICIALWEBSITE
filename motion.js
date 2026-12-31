@@ -1,6 +1,5 @@
 (() => {
   const hero = document.querySelector('.showcase');
-  const button = hero.querySelector('.motion-toggle');
   const greeter = hero.querySelector('.greeter');
   const speech = hero.querySelector('.speech');
   const photo = hero.querySelector('.resort-scene img');
@@ -107,10 +106,6 @@
 
   function refresh() {
     const running = inView && !document.hidden && !paused;
-    const label = paused ? 'Play animation' : 'Pause animation';
-    button.title = label;
-    button.setAttribute('aria-label', label);
-    button.classList.toggle('paused', paused);
     if (running && !started) start();
     for (const effect of animations) {
       if (effect.playState === 'finished') continue;
@@ -144,8 +139,6 @@
   }
 
   if (!paused) greeter.style.visibility = 'hidden';
-  button.hidden = false;
-  button.addEventListener('click', () => setPaused(!paused));
   speech.addEventListener('focus', holdGreeting);
   speech.addEventListener('blur', holdGreeting);
   speech.addEventListener('pointerenter', holdGreeting);

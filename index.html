@@ -30,6 +30,16 @@
 </head>
 <body id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="character-face">
+        <path fill="#392320" d="M119 82Q108 59 112 43Q99 32 112 18Q114 27 130 17C145 4 173 0 184 19Q213 13 205 68L196 85Z"/>
+        <path fill="#663831" d="M113 33Q123 35 143 21Q160 9 177 18Q164 18 146 30Q126 43 113 33"/>
+        <ellipse cx="120" cy="80" rx="10" ry="14" fill="#f4a17c"/>
+        <ellipse cx="198" cy="80" rx="10" ry="14" fill="#f4a17c"/>
+        <path fill="#ffc19a" d="M121 51Q160 50 178 30Q181 40 193 49L194 82Q193 110 168 123Q158 128 146 121Q124 110 122 85Z"/>
+        <path fill="#ef946e" d="M191 49L194 80Q192 111 168 123Q159 127 150 123Q183 114 188 81Z"/>
+      </g>
+    </defs>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol>
     <symbol id="external" viewBox="0 0 24 24">
       <path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -94,12 +104,7 @@
             <path d="M153 143C169 164 210 145 209 115" fill="none" stroke="#5b606c" stroke-width="2"/>
             <g class="visitor-head">
               <g transform="rotate(-18 163 89)">
-                <path fill="#392320" d="M119 82Q108 59 112 43Q99 32 112 18Q114 27 130 17C145 4 173 0 184 19Q213 13 205 68L196 85Z"/>
-                <path fill="#663831" d="M113 33Q123 35 143 21Q160 9 177 18Q164 18 146 30Q126 43 113 33"/>
-                <ellipse cx="120" cy="80" rx="10" ry="14" fill="#f4a17c"/>
-                <ellipse cx="198" cy="80" rx="10" ry="14" fill="#f4a17c"/>
-                <path fill="#ffc19a" d="M121 51Q160 50 178 30Q181 40 193 49L194 82Q193 110 168 123Q158 128 146 121Q124 110 122 85Z"/>
-                <path fill="#ef946e" d="M191 49L194 80Q192 111 168 123Q159 127 150 123Q183 114 188 81Z"/>
+                <use href="#character-face"/>
                 <path d="M130 62Q139 56 146 60M166 58Q177 53 183 60" fill="none" stroke="#452622" stroke-width="4.5" stroke-linecap="round"/>
                 <g class="visitor-eyes" fill="#302328">
                   <ellipse cx="139" cy="74" rx="4.2" ry="5.8"/>
@@ -136,12 +141,6 @@
           </svg>
           <a class="speech" href="#contact">Get yours now! <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         </div>
-        <button type="button" class="motion-toggle" aria-label="Pause animation" title="Pause animation" hidden>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-            <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
-            <path class="play" d="M6 3l14 9-14 9z"/>
-          </svg>
-        </button>
       </div>
     </section>
 
@@ -293,7 +292,48 @@
     </section>
 
     <section class="pad split" id="faq" aria-labelledby="faq-title">
-      <div><h2 id="faq-title">Questions?</h2><a class="simple" href="https://m.me/61597055002432">Talk to us on Messenger <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div>
+      <div>
+        <h2 id="faq-title">Questions?</h2>
+        <a class="simple" href="https://m.me/61597055002432">Talk to us on Messenger <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        <div class="faq-guide">
+          <svg viewBox="0 0 256 238" aria-hidden="true">
+            <circle cx="95" cy="142" r="93" fill="#f1f1f2"/>
+            <path fill="#ed9d75" d="M122 161L149 145L179 201Q179 218 159 213Z"/>
+            <g class="faq-palm">
+              <path d="M164 202L211 157" stroke="#ffb98f" stroke-width="25" stroke-linecap="round"/>
+              <path fill="#ffc19a" d="M200 162Q197 153 199 146L194 131Q195 122 202 128L210 140L223 137L241 122C248 119 249 126 244 131L234 142L247 135C254 133 256 140 250 144L232 158Q225 164 213 165Z"/>
+              <path d="M211 141Q217 142 221 148M223 143L234 139" stroke="#e4916b" stroke-width="2.7" stroke-linecap="round" fill="none"/>
+            </g>
+            <path d="M40 183L32 207Q31 219 55 214L71 179" fill="#efa580"/>
+            <path fill="#333741" d="M43 189L24 181Q34 138 60 133L106 122Q145 119 166 168L138 187L134 179L140 224Q98 246 43 219Z"/>
+            <path fill="#454a56" d="M120 125Q148 128 166 168L137 187Z"/>
+            <path fill="#252831" d="M54 165L48 222L68 229Z"/>
+            <path fill="#f6aa82" d="M67 104L65 134Q84 160 111 129L104 98Z"/>
+            <path fill="#d87959" d="M67 104L67 129Q98 135 105 107Z"/>
+            <path d="M62 132Q84 163 114 128" fill="none" stroke="#23262d" stroke-width="6"/>
+            <g class="faq-head">
+              <g transform="translate(-75 1)">
+                <use href="#character-face"/>
+                <g stroke="#452622" stroke-width="4.5" stroke-linecap="round" fill="none">
+                  <path class="faq-brow" d="M130 57Q136 49 147 54"/>
+                  <path d="M167 61Q177 58 184 63"/>
+                </g>
+                <g class="faq-eyes" fill="#302328">
+                  <ellipse cx="142" cy="73" rx="4.3" ry="5.8"/>
+                  <ellipse cx="178" cy="73" rx="4.3" ry="5.8"/>
+                  <g fill="#fff"><circle cx="143" cy="71" r="1.4"/><circle cx="179" cy="71" r="1.4"/></g>
+                </g>
+                <path d="M159 76L162 85Q160 89 155 87" fill="none" stroke="#df865f" stroke-linecap="round" stroke-width="2.7"/>
+                <path d="M146 98Q160 102 175 94Q172 108 161 109Q150 109 146 98" fill="#882e31"/>
+                <path d="M146 98Q160 102 175 94L172 100Q162 105 149 102Z" fill="#fff"/>
+              </g>
+            </g>
+            <path d="M45 206Q71 198 116 181" fill="none" stroke="#ffc19a" stroke-width="25" stroke-linecap="round"/>
+            <path fill="#ffc19a" d="M103 177L124 163Q130 162 129 169L122 175L142 173Q151 176 144 182L134 191Q126 196 111 193Z"/>
+          </svg>
+          <p>got any questions?</p>
+        </div>
+      </div>
       <div class="answers">
         <details>
           <summary>What websites do you build?</summary>
