@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10100f">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f3f3f2">
+  <meta name="color-scheme" content="light">
   <title>BlackGate Studio · Websites and apps for small businesses</title>
-  <meta name="description" content="BlackGate builds budget-friendly websites, apps, and tools for small businesses in the Philippines. Prices are negotiable and your first sample is free.">
+  <meta name="description" content="Custom, booking, business, and food websites for small businesses in the Philippines. Get a free website sample or ask about apps for sale.">
   <meta name="author" content="John Cristoph Mujal">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BlackGate">
   <meta property="og:title" content="BlackGate Studio · Websites and apps for small businesses">
-  <meta property="og:description" content="Custom websites, booking pages, and business tools. See a free sample before you commit.">
+  <meta property="og:description" content="Get a free sample for your custom, booking, business, or food website. Explore our apps for sale.">
   <meta property="og:url" content="https://blackgate-p6k1.onrender.com/">
   <meta property="og:image" content="https://blackgate-p6k1.onrender.com/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -19,193 +19,12 @@
   <meta property="og:image:alt" content="BlackGate shield logo on a black background">
   <meta property="og:locale" content="en_PH">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310100f'/%3E%3Cpath d='M32 7 54 14v16c0 15-10 24-22 29C20 54 10 45 10 30V14Z M24 45V27a7 7 0 0 1 14 0v1a4 4 0 0 1 0 8a4.5 4.5 0 0 1 0 9H24' fill='none' stroke='%23efca83' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310100f'/%3E%3Cpath d='M32 7 54 14v16c0 15-10 24-22 29C20 54 10 45 10 30V14Z M24 45V27a7 7 0 0 1 14 0v1a4 4 0 0 1 0 8a4.5 4.5 0 0 1 0 9H24' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400..700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #10100f; --panel: #171715; --raised: #201e1a; --text: #f7f2e9;
-      --muted: #b9b2a6; --line: #35312b; --gold: #efca83; --dark-gold: #20170a;
-      --display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
-      --body: 'DM Sans', 'Segoe UI', sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
-    body { margin: 0; color: var(--text); background: var(--ink); font: 1rem/1.6 var(--body); }
-    h1, h2, h3, p, ul, ol, figure { margin: 0; }
-    h1, h2, h3 { font-family: var(--display); line-height: 1.04; letter-spacing: -.036em; }
-    h1 { font-size: clamp(3.25rem, 5.5vw, 5.75rem); font-weight: 800; }
-    h2 { font-size: clamp(2.3rem, 4.7vw, 4.15rem); font-weight: 780; }
-    h3 { font-size: 1.45rem; font-weight: 730; }
-    h1 em { color: var(--gold); font-style: normal; }
-    p { color: var(--muted); }
-    a { color: inherit; }
-    button, input, textarea { font: inherit; }
-    button, summary { cursor: pointer; }
-    [hidden] { display: none !important; }
-    img { display: block; max-width: 100%; }
-    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    .skip { position: fixed; z-index: 10; top: .75rem; left: .75rem; transform: translateY(-180%); }
-    .skip:focus { transform: none; }
-    .shell { width: min(100% - 3rem, 75rem); margin-inline: auto; }
-    .section { padding-block: clamp(3.8rem, 8vw, 7.2rem); }
-    .line { border-block-start: 1px solid var(--line); }
-    .section-head { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
-    .section-head p, .intro { max-width: 45ch; margin-top: 1rem; font-size: 1.08rem; }
-    .kicker { margin-bottom: .95rem; color: var(--gold); font-size: .73rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
-    .icon { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; }
-    .button {
-      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
-      padding: .68rem 1.17rem; border: 1px solid var(--line); border-radius: .6rem;
-      background: var(--panel); color: var(--text); font-size: .9rem; font-weight: 750; text-decoration: none;
-      transition: background .18s ease, border-color .18s ease;
-    }
-    .button:hover { background: var(--raised); border-color: var(--muted); }
-    .primary { background: var(--gold); border-color: var(--gold); color: var(--dark-gold); }
-    .primary:hover { background: #ffdda1; border-color: #ffdda1; }
-    .text-link { display: inline-flex; align-items: center; gap: .42rem; color: var(--gold); font-weight: 700; text-underline-offset: .24em; }
-    .text-link:hover { color: #ffdda1; }
-    .actions { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
-    .header { position: sticky; top: 0; z-index: 4; background: #10100ff5; border-bottom: 1px solid var(--line); }
-    .nav-row { min-height: 4.65rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: relative; }
-    .brand { display: inline-flex; align-items: center; gap: .52rem; font: 770 1.32rem/1 var(--display); letter-spacing: -.035em; text-decoration: none; }
-    .brand .icon { width: 1.75rem; height: 1.75rem; color: var(--gold); }
-    .brand small { margin-left: .1rem; color: var(--muted); font: 620 .72rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; }
-    .nav-links { display: flex; gap: clamp(.85rem, 2.25vw, 2rem); flex-wrap: wrap; }
-    .nav-links a, footer nav a { color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 650; }
-    .nav-links a:hover, footer nav a:hover { color: var(--gold); }
-    .menu { display: none; }
-    .hero { position: relative; overflow: clip; background: radial-gradient(ellipse at 78% 56%, #252019 0%, #141311 39%, var(--ink) 72%); }
-    .hero-grid { display: grid; grid-template-columns: 1fr .94fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(3.7rem, 8vw, 7.65rem); }
-    .hero .intro { margin-block: 1.35rem 1.55rem; }
-    .hero-note { margin-top: 1rem; font-size: .82rem; }
-    .hero-note .icon { color: var(--gold); margin-right: .3rem; }
-    .hero-art { position: relative; display: grid; place-items: center; min-width: 0; isolation: isolate; padding: 2.75rem 0 1.5rem; }
-    .gate { position: absolute; z-index: -1; inset: 0 12% -11%; border-radius: 52% 52% 0 0 / 38% 38% 0 0; border: 1px solid #795f39; background: repeating-linear-gradient(90deg, #bd935824 0 1px, transparent 1px 25px), radial-gradient(ellipse at 50% 75%, #795f3970, transparent 74%); mask-image: linear-gradient(#000, #000 58%, transparent); }
-    .gate::before, .gate::after { content: ''; position: absolute; border: 1px solid #a2814d85; border-radius: inherit; }
-    .gate::before { inset: 10px 10px 0; }
-    .gate::after { inset: 24px 24px 0; }
-    .art-shield { color: var(--gold); width: 2.8rem; height: 2.8rem; margin-bottom: 1.2rem; filter: drop-shadow(0 0 18px #efca8380); }
-    .preview-window { width: min(100%, 30rem); border-radius: 1.1rem; border: 1px solid #685638; background: #191814; box-shadow: 0 1.7rem 5rem #0008; overflow: hidden; }
-    .window-bar { min-height: 2.65rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .55rem .9rem; color: #d1c7b7; font-size: .76rem; border-bottom: 1px solid #3e3629; }
-    .window-dots { display: flex; gap: 4px; }
-    .window-dots i { width: 6px; height: 6px; border-radius: 50%; background: #8a7455; }
-    .mock { padding: clamp(.85rem, 3vw, 1.55rem); }
-    .mock-cover { display: grid; align-content: end; min-height: 8.2rem; padding: 1rem; border: 1px solid #b68f5938; border-radius: .65rem; overflow: hidden; background: radial-gradient(ellipse at 83% 108%, #966a3988 0 24%, transparent 25%), radial-gradient(ellipse at 78% 102%, #e2b47755 0 34%, transparent 35%), linear-gradient(115deg, #402d23, #191311); }
-    .mock-cover small { color: #e1c7a7; font-size: .7rem; }
-    .mock-cover strong { font: 730 clamp(1.6rem, 3.4vw, 2.75rem)/1.1 var(--display); letter-spacing: -.04em; }
-    .mock-service { margin-top: .9rem; display: flex; align-items: center; gap: .75rem; justify-content: space-between; }
-    .mock-service strong, .mock-service small { display: block; }
-    .mock-service small { color: var(--muted); font-size: .75rem; }
-    .mock-price { color: var(--gold); font-weight: 700; }
-    .mock-times { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .65rem; }
-    .mock-times span { border: 1px solid #454034; padding: .22rem .48rem; border-radius: .35rem; font-size: .68rem; }
-    .mock-times .selected { color: var(--gold); border-color: #ac884d; background: #33291b; }
-    .hero-art figcaption { margin: .85rem 0 0; color: var(--muted); font-size: .82rem; }
-    .audience { background: #161512; padding-block: 1rem; }
-    .audience .shell { display: flex; align-items: baseline; justify-content: space-between; gap: .45rem 1.4rem; flex-wrap: wrap; }
-    .audience strong { color: var(--gold); font-size: .87rem; }
-    .audience ul { display: flex; flex-wrap: wrap; gap: .28rem 1.1rem; padding: 0; list-style: none; font-size: .84rem; color: var(--muted); }
-    .split-grid { display: grid; grid-template-columns: .85fr 1fr; align-items: start; gap: clamp(1.6rem, 6vw, 6rem); }
-    .steps { list-style: none; padding: 0; display: grid; gap: .6rem; counter-reset: step; }
-    .steps li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .7rem .85rem; align-items: start; padding: .95rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; counter-increment: step; }
-    .steps li::before { content: counter(step, decimal-leading-zero); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; background: #31271a; color: var(--gold); border-radius: .45rem; font: 750 .8rem var(--body); }
-    .steps h3 { font-size: 1.14rem; line-height: 1.25; }
-    .steps p { font-size: .92rem; margin-top: .2rem; }
-    .tour-section { background: #141310; }
-    .tour-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .85rem; }
-    .tour-tabs [aria-selected="true"] { border-color: var(--gold); color: var(--gold); background: #302619; }
-    .tour-panel { display: grid; grid-template-columns: .9fr 1fr; gap: clamp(1.35rem, 5vw, 4.5rem); align-items: center; padding: clamp(1.15rem, 4.5vw, 3.4rem); border: 1px solid var(--line); background: var(--panel); border-radius: 1rem; }
-    .tour-panel + .tour-panel { margin-top: .85rem; }
-    .tour-panel h3 { font-size: clamp(1.65rem, 3vw, 2.65rem); }
-    .tour-panel p { margin-block: .65rem 1rem; }
-    .tour-panel ul, .quote ul { list-style: none; padding: 0; display: grid; gap: .5rem; margin-bottom: 1.25rem; }
-    .tour-panel li, .quote li { display: flex; gap: .55rem; align-items: baseline; color: var(--muted); }
-    .tour-panel li::before, .quote li::before { content: '✓'; color: var(--gold); flex: none; }
-    .panel-art { border-radius: .85rem; background: radial-gradient(ellipse at 85% 22%, #56432b, #24201a 66%); padding: clamp(.7rem, 3vw, 1.45rem); border: 1px solid #524632; min-width: 0; }
-    .sample-ui { border: 1px solid #514638; border-radius: .65rem; overflow: hidden; background: #171612; }
-    .sample-ui > div { padding: .8rem clamp(.65rem, 2vw, 1.25rem); border-bottom: 1px solid #373128; }
-    .sample-ui > div:last-child { border: 0; }
-    .sample-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem; }
-    .sample-top small, .sample-row small { color: var(--muted); }
-    .sample-row { display: flex; align-items: center; justify-content: space-between; gap: .4rem .7rem; font-size: .9rem; }
-    .sample-row > :last-child { text-align: right; }
-    .sample-promo { min-height: 6rem; display: grid; align-content: center; background: linear-gradient(110deg, #2d3b30, #122119); color: #f6f5de; }
-    .sample-promo strong { font: 730 clamp(1.35rem, 3vw, 2.4rem)/1.1 var(--display); }
-    .sample-stock { color: #ffce88; }
-    .project-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
-    .project-grid li { display: flex; min-width: 0; }
-    .project { display: flex; flex-direction: column; width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: .8rem; padding: 1.05rem; text-decoration: none; background: var(--panel); transition: background .18s ease, border-color .18s ease; }
-    .project:hover { background: var(--raised); border-color: var(--gold); }
-    .project small { color: var(--gold); margin-bottom: .65rem; font-size: .75rem; }
-    .project h3 { font-size: 1.25rem; }
-    .project p { margin-block: .55rem 1rem; font-size: .88rem; }
-    .project span { color: var(--gold); margin-top: auto; font-size: .85rem; font-weight: 700; }
-    .app-card { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; border: 1px solid var(--line); background: var(--panel); border-radius: 1rem; overflow: clip; }
-    .app-card img { width: 100%; height: 100%; min-height: 13rem; object-fit: cover; background: #292a22; }
-    .app-content { padding: clamp(1.2rem, 4vw, 2.45rem); }
-    .app-content p:not(.kicker) { margin-block: .7rem 1.15rem; }
-    .app-content .actions { gap: .75rem 1rem; }
-    .pricing { background: #141310; }
-    .quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
-    .quote { display: flex; flex-direction: column; align-items: start; gap: .8rem; padding: clamp(1rem, 3vw, 1.7rem); border: 1px solid var(--line); border-radius: .85rem; background: var(--panel); }
-    .quote.highlight { border-color: #9c7d4b; background: linear-gradient(145deg, #292119, var(--panel) 66%); }
-    .quote .price { color: var(--gold); font-weight: 750; }
-    .quote ul { margin: .15rem 0 .35rem; font-size: .9rem; }
-    .quote .button { margin-top: auto; width: 100%; }
-    .faq-list details { border-top: 1px solid var(--line); }
-    .faq-list details:last-child { border-bottom: 1px solid var(--line); }
-    .faq-list summary { list-style: none; min-height: 52px; padding-block: .85rem; display: flex; align-items: center; justify-content: space-between; gap: .8rem; font-weight: 700; }
-    .faq-list summary::-webkit-details-marker { display: none; }
-    .faq-list summary::after { content: '+'; color: var(--gold); font-size: 1.3rem; }
-    .faq-list details[open] summary::after { content: '−'; }
-    .faq-list details p { margin-bottom: 1rem; }
-    .contact { background: radial-gradient(ellipse at 12% 0%, #31271b, #171512 57%); }
-    .contact .actions { margin-top: 1.35rem; }
-    .contact form { display: grid; gap: .7rem; min-width: 0; padding: clamp(1rem, 3vw, 1.6rem); background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; }
-    .contact label { display: grid; gap: .24rem; font-size: .9rem; font-weight: 700; }
-    .contact input, .contact textarea { width: 100%; padding: .58rem .7rem; color: var(--text); background: var(--ink); border: 1px solid #665e50; border-radius: .4rem; }
-    .contact textarea { resize: vertical; min-height: 5rem; }
-    .contact form p { font-size: .81rem; }
-    .contact form button { justify-self: start; }
-    footer { padding-block: 1.8rem; }
-    .footer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; }
-    footer p { font-size: .85rem; }
-    footer nav { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
-    @media (max-width: 60rem) {
-      .brand small { display: none; }
-      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 48rem) {
-      .shell { width: min(100% - 2rem, 75rem); }
-      .nav-row { min-height: 4.1rem; justify-content: start; gap: .5rem; }
-      .header-cta { margin-left: auto; }
-      .nav-links { flex-basis: 100%; order: 3; padding-bottom: .7rem; }
-      .nav-row { flex-wrap: wrap; }
-      .menu:not([hidden]) { display: inline-flex; padding-inline: .7rem; }
-      .nav-row.enhanced .nav-links { position: absolute; top: calc(100% - .15rem); inset-inline: 0; display: grid; padding: .4rem; gap: .1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; }
-      .nav-links a { padding: .42rem .55rem; }
-      .header-cta { padding-inline: .68rem; }
-      .hero-grid, .split-grid, .tour-panel, .app-card { grid-template-columns: 1fr; }
-      .hero-grid { gap: 1.4rem; padding-block: 3.1rem 2rem; }
-      .hero-art { width: min(100%, 32rem); justify-self: center; padding-top: 1.5rem; }
-      .gate { inset-inline: 10%; }
-      .quotes { grid-template-columns: 1fr; }
-      .app-card img { min-height: 0; height: auto; }
-    }
-    @media (max-width: 24rem) {
-      .project-grid { grid-template-columns: 1fr; }
-      .button { font-size: .83rem; }
-      .hero .actions { align-items: stretch; }
-      .brand { font-size: 1.15rem; gap: .28rem; }
-      .brand .icon { width: 1.4rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="home.js" defer></script>
 </head>
 <body id="top">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -216,287 +35,256 @@
       <path d="M31 30l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor"/>
     </symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24">
+      <path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="message" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2C6.3 2 2 6.2 2 11.6c0 2.8 1.2 5.3 3.3 7v3.6l3.5-1.9c1 .3 2.1.5 3.2.5 5.7 0 10-4 10-9.4C22 6.1 17.7 2 12 2Zm1 12.4-2.6-2.8L5.6 14l5.5-5.6 2.6 2.7 4.8-2.6Z"/>
+    </symbol>
   </svg>
-  <a class="button primary skip" href="#main">Skip to content</a>
-  <header class="header">
-    <div class="shell nav-row">
-      <a class="brand" href="#top" aria-label="BlackGate Studio home"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>BlackGate <small>Studio</small></a>
-      <nav class="nav-links" id="main-nav" aria-label="Main">
-        <a href="#how">How it works</a><a href="#services">Services</a><a href="#work">Live demos</a><a href="#official-apps">Apps</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a>
-      </nav>
-      <a class="button primary header-cta" href="#contact">Get a free sample</a>
-      <button class="button menu" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
-    </div>
-  </header>
+  <a class="pill skip" href="#main">Skip to content</a>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="shell hero-grid">
-        <div>
-          <p class="kicker">Web design &amp; development · Philippines</p>
-          <h1 id="hero-title">A website that <em>works for your business.</em></h1>
-          <p class="intro">I build affordable websites, booking pages, and custom apps for small businesses. See what yours could look like with a free sample.</p>
+      <div class="intro">
+        <header>
+          <a class="brand" href="#top" aria-label="BlackGate home"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>BlackGate</a>
+          <button class="menu" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+          <nav id="main-nav" aria-label="Main">
+            <a href="#services">Websites</a>
+            <a href="#work">Demos</a>
+            <a href="#official-apps">Apps</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQs</a>
+          </nav>
+        </header>
+        <div class="pitch">
+          <h1 id="hero-title">Websites built for <em>your business.</em></h1>
+          <p>Give customers one place to browse your menu, book a visit, or find your shop. See a free sample before you pay.</p>
           <div class="actions">
-            <a class="button primary" href="#contact">Get a free sample <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="button" href="#work">Explore live demos</a>
+            <a class="pill" href="#contact">Get a free sample <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="simple" href="#work">Explore demos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
-          <p class="hero-note"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Free first sample · Negotiable pricing</p>
         </div>
-        <figure class="hero-art">
-          <div class="gate" aria-hidden="true"></div>
-          <svg class="art-shield" aria-hidden="true"><use href="#shield"/></svg>
-          <div class="preview-window" aria-hidden="true">
-            <div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>Booking page</span><span>Preview</span></div>
-            <div class="mock">
-              <div class="mock-cover"><small>Book an appointment</small><strong>Sinag Salon &amp; Spa</strong></div>
-              <div class="mock-service"><div><strong>Signature haircut</strong><small>45 minutes</small></div><span class="mock-price">₱350</span></div>
-              <div class="mock-times"><span>10:00 AM</span><span class="selected">11:30 AM</span><span>2:00 PM</span></div>
-            </div>
-          </div>
-          <figcaption><a class="text-link" href="https://demo-sinag-salon-booking.onrender.com/">Try the Sinag Salon demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
-        </figure>
+        <div class="facts">
+          <a href="#pricing"><img src="assets/studio.jpg" alt=""><b>₱0</b>First website sample</a>
+          <a href="#services"><img src="assets/bakery.jpg" alt=""><b>4</b>Website types</a>
+          <a href="#work"><img src="assets/resort.jpg" alt=""><b>8</b>Live demos</a>
+        </div>
+      </div>
+      <div class="showcase">
+        <a class="hero-photo" href="https://demo-lilim-resort-booking.onrender.com/" target="_blank" rel="noopener" aria-label="Open the Lilim Resort booking demo in a new tab">
+          <img src="assets/lilim-concept.jpg" width="960" height="1200" fetchpriority="high" alt="Lilim Resort website concept on a laptop on a tropical terrace">
+        </a>
+        <div class="shortcuts">
+          <a class="pill light" href="https://demo-lilim-resort-booking.onrender.com/" target="_blank" rel="noopener">Try the demo <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="pill light" href="https://m.me/61597055002432"><svg class="icon" aria-hidden="true"><use href="#message"/></svg> Messenger</a>
+        </div>
       </div>
     </section>
-    <div class="audience line">
-      <div class="shell"><strong>Built for local businesses</strong><ul><li>Sari-sari stores</li><li>Bakeries</li><li>Salons</li><li>Resorts</li><li>Clinics</li><li>Online sellers</li></ul></div>
-    </div>
-    <section class="section" id="how" aria-labelledby="how-title">
-      <div class="shell split-grid">
-        <div>
-          <p class="kicker">How it works</p>
-          <h2 id="how-title">See a sample before you pay.</h2>
-          <p class="intro">Tell me what you want customers or staff to be able to do. I’ll build a sample around that.</p>
+
+    <section class="split pad services" id="services" aria-labelledby="services-title">
+      <div>
+        <h2 id="services-title">What kind of website<br> do you need?</h2>
+        <p>Choose a website to request a free sample. We build for small businesses across the Philippines.</p>
+        <img class="sketch" src="assets/website-sketch.jpg" width="1050" height="525" alt="Sketch of the resort website on a laptop and phone">
+      </div>
+      <ul class="types">
+          <li>
+            <a href="#contact" data-interest="Custom website">
+              <img src="assets/studio.jpg" width="84" height="84" alt="">
+              <span><strong>Custom website</strong>A site tailored to your idea, from a portfolio to a property directory.</span>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" data-interest="Booking website">
+              <img src="assets/salon.jpg" width="84" height="84" alt="">
+              <span><strong>Booking website</strong>Let clients choose a service, check dates, and reserve a time.</span>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" data-interest="Business website">
+              <img src="assets/shop.jpg" width="84" height="84" alt="">
+              <span><strong>Business website</strong>Show your products, opening hours, location, and contact details.</span>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="#contact" data-interest="Food website">
+              <img src="assets/bakery.jpg" width="84" height="84" alt="">
+              <span><strong>Food website</strong>Share your menu and take orders for pickup or delivery.</span>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </li>
+      </ul>
+    </section>
+
+    <section class="pad panel" id="work" aria-labelledby="work-title">
+      <div class="gallery-top">
+        <h2 id="work-title">Try our live demos</h2>
+        <p>Open a sample project to see how it works for your customers.</p>
+      </div>
+      <ul class="gallery" id="projects" aria-label="Demo projects">
+          <li>
+            <a class="project" href="https://demo-lilim-resort-booking.onrender.com/" target="_blank" rel="noopener">
+              <img src="assets/resort.jpg" alt="" width="412" height="412" loading="lazy">
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+              <span><strong>Lilim Resort</strong>Resort booking</span>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="https://demo-tinapay-corner-bakery.onrender.com/" target="_blank" rel="noopener">
+              <img src="assets/bakery.jpg" alt="" width="412" height="412" loading="lazy">
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+              <span><strong>Tinapay Corner</strong>Bakery orders</span>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="https://demo-sinag-salon-booking.onrender.com/" target="_blank" rel="noopener">
+              <img src="assets/salon.jpg" alt="" width="412" height="412" loading="lazy">
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+              <span><strong>Sinag Salon &amp; Spa</strong>Salon appointments</span>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="https://demo-website-kapitbahay-shop.onrender.com/" target="_blank" rel="noopener">
+              <img src="assets/shop.jpg" alt="" width="412" height="412" loading="lazy">
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+              <span><strong>Kapitbahay Shop</strong>Neighborhood shop</span>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="https://demo-tahanan-rentals.onrender.com/" target="_blank" rel="noopener">
+              <img src="assets/rentals.jpg" alt="" width="412" height="412" loading="lazy">
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+              <span><strong>Tahanan Rentals</strong>Property listings</span>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="https://demo-ngiti-dental-clinic.onrender.com/" target="_blank" rel="noopener">
+              <img src="assets/dental.jpg" alt="" width="412" height="412" loading="lazy">
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+              <span><strong>Ngiti Dental</strong>Clinic appointments</span>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="https://demo-labada-express-laundry.onrender.com/" target="_blank" rel="noopener">
+              <img src="assets/laundry.jpg" alt="" width="412" height="412" loading="lazy">
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+              <span><strong>Labada Express</strong>Laundry pickup</span>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="https://demo-tindahan-tracker-app.onrender.com/" target="_blank" rel="noopener">
+              <img src="assets/inventory.jpg" alt="" width="412" height="412" loading="lazy">
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+              <span><strong>Tindahan Tracker</strong>Inventory app</span>
+            </a>
+          </li>
+      </ul>
+      <div class="gallery-footer" hidden>
+        <button class="pill" id="show-all" aria-controls="projects" aria-expanded="false">View all demos</button>
+        <div class="controls">
+          <button type="button" aria-label="Previous demos" aria-controls="projects" disabled><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" aria-label="Next demos" aria-controls="projects"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
-        <ol class="steps">
-          <li><div><h3>Tell me about your business</h3><p>Share what you need and the budget you’re working with.</p></div></li>
-          <li><div><h3>Try your free sample</h3><p>Open the preview on your phone and tell me what you’d change.</p></div></li>
-          <li><div><h3>Agree on the price and launch</h3><p>Once you’re happy with the plan, I’ll finish the build and help you get it online.</p></div></li>
-        </ol>
       </div>
     </section>
-    <section class="tour-section section line" id="services" aria-labelledby="services-title">
-      <div class="shell">
-        <div class="section-head">
-          <p class="kicker">Services</p>
-          <h2 id="services-title">What can I build for you?</h2>
-          <p>Give customers a place to find you, make it easier to book, or build a tool your team can use every day.</p>
-        </div>
-        <div class="tour-tabs" hidden>
-          <button class="button" type="button" id="tab-sites" aria-controls="sites-panel">Websites</button>
-          <button class="button" type="button" id="tab-booking" aria-controls="booking-panel">Orders &amp; booking</button>
-          <button class="button" type="button" id="tab-apps" aria-controls="apps-panel">Custom apps</button>
-        </div>
-        <article class="tour-panel" id="sites-panel">
+
+    <section class="pad" id="official-apps" aria-labelledby="apps-title">
+      <div class="gallery-top">
+        <h2 id="apps-title">Apps for sale</h2>
+        <p>Interested in buying an app? Ask us about availability and pricing.</p>
+      </div>
+      <div class="apps">
+        <article>
+          <img src="assets/inventory.jpg" width="412" height="412" loading="lazy" alt="Shop owner checking stock on a tablet">
           <div>
-            <h3>Help people find your business.</h3>
-            <p>Give customers a link they can open on any phone. Put the details they ask for most in one place.</p>
-            <ul><li>Business sites and personal portfolios</li><li>Photos, products, hours, and directions</li><li>One-tap contact via Messenger</li></ul>
-            <a class="text-link" href="https://demo-website-kapitbahay-shop.onrender.com/">Open website demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <h3>Tindahan Tracker</h3>
+            <p>Record sales, update stock, and see which items are running low.</p>
+            <a class="simple" href="https://demo-tindahan-tracker-app.onrender.com/" target="_blank" rel="noopener">Try the demo <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
-          <div class="panel-art" aria-hidden="true"><div class="sample-ui">
-            <div class="sample-top"><strong>Kapitbahay Shop</strong><small>Sample website</small></div>
-            <div class="sample-promo"><strong>Neighborhood essentials</strong></div>
-            <div class="sample-row"><span>Store hours</span><small>Daily · 7 AM–8 PM</small></div>
-            <div class="sample-row"><span>Questions about stock?</span><small>Message the shop</small></div>
-          </div></div>
         </article>
-        <article class="tour-panel" id="booking-panel">
+        <article>
+          <img src="assets/studio.jpg" width="412" height="412" loading="lazy" alt="A phone and drawing workspace">
           <div>
-            <h3>Take bookings while you work.</h3>
-            <p>Let customers browse your services and choose an available time. The same approach works for pickup and delivery orders.</p>
-            <ul><li>Service menus and product catalogs</li><li>Appointment calendars and order forms</li><li>Booking and order details sent to you</li></ul>
-            <a class="text-link" href="https://demo-sinag-salon-booking.onrender.com/">Open booking demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <div class="panel-art" aria-hidden="true"><div class="sample-ui">
-            <div class="sample-top"><strong>Sinag Salon &amp; Spa</strong><small>Sample booking</small></div>
-            <div class="sample-row"><span>Service</span><strong>Signature haircut</strong></div>
-            <div class="sample-row"><span>Time</span><strong>11:30 AM</strong></div>
-            <div class="sample-row"><span>Appointment length</span><small>45 minutes</small></div>
-          </div></div>
-        </article>
-        <article class="tour-panel" id="apps-panel">
-          <div>
-            <h3>Give your team a simpler tool.</h3>
-            <p>Turn a stock notebook, busy spreadsheet, or appointment log into an app that fits how your team works.</p>
-            <ul><li>Stock tracking and reorder reminders</li><li>Customer lists and appointment records</li><li>Custom tools for your team’s workflow</li></ul>
-            <a class="text-link" href="https://demo-tindahan-tracker-app.onrender.com/">Open inventory demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
-          <div class="panel-art" aria-hidden="true"><div class="sample-ui">
-            <div class="sample-top"><strong>Tindahan Tracker</strong><small>Sample inventory</small></div>
-            <div class="sample-row"><span>Rice · 1 kg</span><strong>24 in stock</strong></div>
-            <div class="sample-row"><span>Instant noodles</span><strong>18 in stock</strong></div>
-            <div class="sample-row"><span>Canned sardines</span><strong class="sample-stock">3 left</strong></div>
-          </div></div>
-        </article>
-      </div>
-    </section>
-    <section class="section line" id="work" aria-labelledby="work-title">
-      <div class="shell">
-        <div class="section-head">
-          <p class="kicker">Live demos</p>
-          <h2 id="work-title">Try a project like yours.</h2>
-          <p>Browse an online shop, book an appointment, or try a tool for tracking stock.</p>
-        </div>
-        <ul class="project-grid">
-          <li><a class="project" href="https://demo-website-kapitbahay-shop.onrender.com/"><small>Online shop</small><h3>Kapitbahay Shop</h3><p>Neighborhood store with products and simple online ordering.</p><span>Open demo ↗</span></a></li>
-          <li><a class="project" href="https://demo-tinapay-corner-bakery.onrender.com/"><small>Ordering</small><h3>Tinapay Corner</h3><p>Bakery menu with a cart and pickup or delivery checkout.</p><span>Open demo ↗</span></a></li>
-          <li><a class="project" href="https://demo-sinag-salon-booking.onrender.com/"><small>Salon booking</small><h3>Sinag Salon &amp; Spa</h3><p>Choose a salon service and book a date and time.</p><span>Open demo ↗</span></a></li>
-          <li><a class="project" href="https://demo-lilim-resort-booking.onrender.com/"><small>Resort booking</small><h3>Lilim Resort</h3><p>Private resort rates, calendar, add-ons, and down payment.</p><span>Open demo ↗</span></a></li>
-          <li><a class="project" href="https://demo-tindahan-tracker-app.onrender.com/"><small>Inventory app</small><h3>Tindahan Tracker</h3><p>Record sales, restock items, and see what’s running low.</p><span>Open demo ↗</span></a></li>
-          <li><a class="project" href="https://demo-labada-express-laundry.onrender.com/"><small>Pickup &amp; tracking</small><h3>Labada Express</h3><p>Calculate laundry prices, book pickup, and track an order.</p><span>Open demo ↗</span></a></li>
-          <li><a class="project" href="https://demo-ngiti-dental-clinic.onrender.com/"><small>Clinic appointments</small><h3>Ngiti Dental</h3><p>Pick a dentist, date, and time for an appointment.</p><span>Open demo ↗</span></a></li>
-          <li><a class="project" href="https://demo-tahanan-rentals.onrender.com/"><small>Property listings</small><h3>Tahanan Rentals</h3><p>Filter listings, save units, and request viewings.</p><span>Open demo ↗</span></a></li>
-        </ul>
-      </div>
-    </section>
-    <section class="section line" id="official-apps" aria-labelledby="apps-title">
-      <div class="shell">
-        <article class="app-card">
-          <img src="https://raw.githubusercontent.com/seventsin08-ctrl/BLANK-CANVA-S/main/docs/screenshots/blankcanvas-banner.jpg" width="1440" height="590" alt="BlankCanvas sketchbook with an olive branch illustration" loading="lazy">
-          <div class="app-content">
-            <p class="kicker">Official BlackGate app</p>
-            <h2 id="apps-title">BlankCanvas</h2>
-            <p>An offline Android sketchbook with brushes, layers, customizable canvases, and PNG and JPEG export.</p>
-            <div class="actions"><a class="button" href="https://github.com/seventsin08-ctrl/BLANK-CANVA-S/releases/latest">Get the Android app <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="text-link" href="https://github.com/seventsin08-ctrl/BLANK-CANVA-S/blob/main/LEGAL.md">Terms &amp; privacy</a></div>
+            <h3>BlankCanvas</h3>
+            <p>Sketch offline on Android with brushes, layers, and custom canvases.</p>
+            <a class="simple" href="https://github.com/seventsin08-ctrl/BLANK-CANVA-S/releases/latest">Get the app <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a class="legal" href="https://github.com/seventsin08-ctrl/BLANK-CANVA-S/blob/main/LEGAL.md">Terms &amp; privacy</a>
           </div>
         </article>
       </div>
+      <a class="pill" data-interest="Buy an app" href="#contact">Ask about buying an app <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
     </section>
-    <section class="pricing section line" id="pricing" aria-labelledby="pricing-title">
-      <div class="shell">
-        <div class="section-head">
-          <p class="kicker">Pricing</p>
-          <h2 id="pricing-title">Choose a starting point.</h2>
-          <p>Every project starts with a free sample. We’ll agree on a price based on what you need and what fits your budget.</p>
-        </div>
-        <div class="quotes">
-          <article class="quote"><h3>Simple website</h3><p class="price">Negotiable</p><ul><li>A single page for your business</li><li>Photos, contact details, and a map</li><li>Facebook and Messenger shortcuts</li></ul><a class="button" href="https://m.me/61597055002432">Ask about a simple website</a></article>
-          <article class="quote highlight"><h3>Ordering or booking</h3><p class="price">Negotiable</p><ul><li>Everything in a simple website</li><li>A catalog or service menu</li><li>Checkout or appointment booking</li></ul><a class="button primary" href="https://m.me/61597055002432">Ask about ordering or booking</a></article>
-          <article class="quote"><h3>Custom app</h3><p class="price">Negotiable</p><ul><li>Features built around your workflow</li><li>Inventory, appointments, or customer lists</li><li>Help after launch</li></ul><a class="button" href="https://m.me/61597055002432">Ask about a custom app</a></article>
-        </div>
+
+    <section class="pad panel" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">Your first website sample is free.</h2>
+      <p>Website prices are negotiable. We’ll agree on the features and total cost before you commit.</p>
+      <ol class="steps" id="how">
+        <li><h3>Tell us what you need</h3><p>Share your business name, budget, and what customers should be able to do.</p></li>
+        <li><h3>Try the sample</h3><p>Open your preview on your phone or computer and tell us what you’d change.</p></li>
+        <li><h3>Approve and launch</h3><p>Once you approve the price and design, we’ll finish the site and help you go live.</p></li>
+      </ol>
+    </section>
+
+    <section class="pad split" id="faq" aria-labelledby="faq-title">
+      <div><h2 id="faq-title">Questions?</h2><a class="simple" href="https://m.me/61597055002432">Talk to us on Messenger <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div>
+      <div class="answers">
+        <details>
+          <summary>What websites do you build?</summary>
+          <p>We accept four types of website projects. Choose a custom website, a booking website, a business website, or a food website.</p>
+        </details>
+        <details>
+          <summary>Can I see a sample before paying?</summary>
+          <p>Yes. Your first website sample is free. Send us a short description of your business and any photos or links you’d like us to use.</p>
+        </details>
+        <details>
+          <summary>How much does a website cost?</summary>
+          <p>It depends on the pages and features you need. Tell us your budget and we’ll put together a quote.</p>
+        </details>
+        <details>
+          <summary>How do I buy an app?</summary>
+          <p>Choose “Buy an app” in the inquiry form and include the app name in your message. We’ll confirm availability, pricing, and how to get it.</p>
+        </details>
       </div>
     </section>
-    <section class="section line" id="faq" aria-labelledby="faq-title">
-      <div class="shell split-grid">
-        <div><h2 id="faq-title">Common questions</h2><p class="intro">Have a question about your project? <a class="text-link" href="https://m.me/61597055002432">Ask me on Messenger.</a></p></div>
-        <div class="faq-list">
-          <details><summary>What do I get in the free sample?</summary><p>A working preview based on what you share about your business. You can try it and give feedback before deciding whether to move forward.</p></details>
-          <details><summary>How much will my project cost?</summary><p>Pricing is negotiable. It depends on what you need built. Share your budget and we’ll agree on what to include before moving forward.</p></details>
-          <details><summary>Can you build an ordering or booking page?</summary><p>Yes. I build product catalogs and order forms for shops, plus appointment and reservation pages for service businesses.</p></details>
-          <details><summary>Do the websites work on phones?</summary><p>Yes. Customers can browse, order, or book from their phone’s browser.</p></details>
-          <details><summary>How do I get started?</summary><p>Send your business name, what you want the site or app to do, and any links or photos you’d like me to see.</p></details>
-        </div>
+
+    <section class="pad split panel" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Let’s talk about your project.</h2>
+        <p>Request a free website sample or ask about an app. Reach us on Messenger or prepare an email here.</p>
+        <a class="pill" href="https://m.me/61597055002432"><svg class="icon" aria-hidden="true"><use href="#message"/></svg> Message us</a>
       </div>
-    </section>
-    <section class="contact section line" id="contact" aria-labelledby="contact-title">
-      <div class="shell split-grid">
-        <div>
-          <h2 id="contact-title">Let’s build your free sample.</h2>
-          <p class="intro">Tell me what you do and what you need. I’m based in the Philippines and work with clients nationwide.</p>
-          <div class="actions"><a class="button primary" href="https://m.me/61597055002432">Message me on Messenger <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="text-link" href="mailto:jacermrqz@gmail.com">Email me</a></div>
-        </div>
-        <form id="contact-form" aria-label="Project inquiry" action="mailto:jacermrqz@gmail.com" method="post" enctype="text/plain">
-          <label>Your name<input name="name" autocomplete="name" required></label>
-          <label>Business or project<input name="business" autocomplete="organization"></label>
-          <label>Budget (optional)<input name="budget" placeholder="e.g. ₱3,000"></label>
-          <label>What would you like to build?<textarea name="message" required></textarea></label>
-          <button class="button" type="submit">Open email draft <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <p id="form-note" role="status">Your email app opens with your inquiry filled in.</p>
-        </form>
-      </div>
+      <form id="contact-form" aria-label="Project inquiry" action="mailto:jacermrqz@gmail.com" method="post" enctype="text/plain">
+        <label>I’m interested in
+          <select name="interest" required>
+            <option value="">Choose a website or app</option>
+            <option>Custom website</option>
+            <option>Booking website</option>
+            <option>Business website</option>
+            <option>Food website</option>
+            <option>Buy an app</option>
+          </select>
+        </label>
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Business or project<input name="business" autocomplete="organization"></label>
+        <label>Budget (optional)<input name="budget" placeholder="e.g. ₱3,000"></label>
+        <label>Message<textarea rows="3" name="message" required></textarea></label>
+        <button class="pill" type="submit">Open email draft <svg class="icon" aria-hidden="true"><use href="#external"/></svg></button>
+        <p id="form-note" role="status">Review and send your inquiry in your email app.</p>
+      </form>
     </section>
   </main>
-  <footer class="line">
-    <div class="shell footer-row">
-      <a class="brand" href="#top" aria-label="BlackGate Studio, back to top"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>BlackGate <small>Studio</small></a>
-      <p>© <span id="year">2026</span> BlackGate · John Cristoph Mujal</p>
-      <nav aria-label="Contact links"><a href="https://www.facebook.com/profile.php?id=61597055002432">Facebook</a><a href="https://m.me/61597055002432">Messenger</a><a href="mailto:jacermrqz@gmail.com">Email</a></nav>
-    </div>
+  <footer>
+    <a class="brand" href="#top" aria-label="BlackGate home"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>BlackGate</a>
+    <p>© <span id="year">2027</span> BlackGate · John Cristoph Mujal</p>
+    <nav aria-label="Contact links">
+      <a href="https://www.facebook.com/profile.php?id=61597055002432">Facebook</a>
+      <a href="https://m.me/61597055002432">Messenger</a>
+      <a href="mailto:jacermrqz@gmail.com">Email</a>
+    </nav>
   </footer>
-  <script>
-    document.querySelector('#year').textContent = new Date().getFullYear();
-
-    const menu = document.querySelector('.menu');
-    const navigation = document.querySelector('#main-nav');
-    const headerRow = document.querySelector('.nav-row');
-    const narrow = window.matchMedia('(max-width: 48rem)');
-
-    function setMenu(open) {
-      menu.setAttribute('aria-expanded', String(open));
-      navigation.hidden = narrow.matches && !open;
-    }
-
-    headerRow.classList.add('enhanced');
-    menu.hidden = false;
-    setMenu(false);
-    narrow.addEventListener('change', () => setMenu(false));
-    menu.addEventListener('click', () => {
-      const opening = menu.getAttribute('aria-expanded') !== 'true';
-      setMenu(opening);
-      if (opening) navigation.querySelector('a').focus();
-    });
-    navigation.addEventListener('click', (event) => {
-      if (event.target.closest('a')) setMenu(false);
-    });
-    document.addEventListener('click', (event) => {
-      if (!headerRow.contains(event.target)) setMenu(false);
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-        setMenu(false);
-        menu.focus();
-      }
-    });
-
-    const tabList = document.querySelector('.tour-tabs');
-    const tabs = Array.from(tabList.querySelectorAll('button'));
-    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
-
-    function selectTab(index, moveFocus = false) {
-      tabs.forEach((tab, position) => {
-        const selected = position === index;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        panels[position].hidden = !selected;
-      });
-      if (moveFocus) tabs[index].focus();
-    }
-
-    tabList.setAttribute('role', 'tablist');
-    tabList.setAttribute('aria-label', 'Explore BlackGate services');
-    tabs.forEach((tab, index) => {
-      tab.setAttribute('role', 'tab');
-      panels[index].setAttribute('role', 'tabpanel');
-      panels[index].setAttribute('aria-labelledby', tab.id);
-      panels[index].tabIndex = 0;
-      tab.addEventListener('click', () => selectTab(index));
-      tab.addEventListener('keydown', (event) => {
-        const destinations = { ArrowLeft: (index - 1 + tabs.length) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
-        if (!Object.hasOwn(destinations, event.key)) return;
-        event.preventDefault();
-        selectTab(destinations[event.key], true);
-      });
-    });
-    selectTab(0);
-    tabList.hidden = false;
-
-    const contactForm = document.querySelector('#contact-form');
-    contactForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const fields = new FormData(contactForm);
-      for (const name of ['name', 'message']) {
-        if (!fields.get(name).trim()) {
-          const field = contactForm.elements.namedItem(name);
-          field.value = '';
-          field.reportValidity();
-          return;
-        }
-      }
-      const subject = encodeURIComponent(`BlackGate project inquiry from ${fields.get('name').trim()}`);
-      const body = encodeURIComponent(`Name: ${fields.get('name').trim()}\r\nBusiness: ${fields.get('business').trim()}\r\nBudget: ${fields.get('budget').trim()}\r\n\r\n${fields.get('message').trim()}`);
-      document.querySelector('#form-note').textContent = 'Opening your email app…';
-      window.location.href = `mailto:jacermrqz@gmail.com?subject=${subject}&body=${body}`;
-    });
-  </script>
 </body>
 </html>
