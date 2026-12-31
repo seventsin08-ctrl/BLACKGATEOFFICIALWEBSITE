@@ -251,6 +251,82 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
 .project strong { display: block; font-size: clamp(1.1rem, 1.55vw, 1.45rem); line-height: 1.1; margin-bottom: .3rem; letter-spacing: -.035em; }
 .project .icon { position: absolute; top: .85rem; right: .85rem; background: #16171999; padding: .55rem; width: 2.15rem; height: 2.15rem; border-radius: 50%; }
 .gallery-footer { margin-top: 1.75rem; }
+
+/* Keep the demo names and links separate from their illustrated guests. */
+.project .guest {
+  position: absolute;
+  bottom: -1px;
+  right: 0;
+  width: 39%;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 3px 5px #27141040);
+}
+.project .guest ~ span { max-width: 62%; text-wrap: balance; }
+.guest .beach-nod { transform-origin: 100px 142px; }
+.guest .toast { transform-origin: 32px 248px; }
+.guest .bakery-nod { transform-origin: 100px 150px; }
+.guest .chew { transform-origin: 157px 100px; }
+.guest .bite { transform-origin: 153px 246px; }
+.guest .crumbs { opacity: 0; }
+.guest .spa-tilt { transform-origin: 110px 160px; }
+.guest .spa-hand { transform-origin: 50px 233px; }
+.guest .glint { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .beach-nod { animation: seaside-nod 5.4s ease-in-out infinite; }
+  .toast { animation: coconut-toast 5.4s ease-in-out infinite; }
+  .bakery-nod { animation: bakery-nod 4.8s ease-in-out infinite; }
+  .bite { animation: take-bite 4.8s ease-in-out infinite; }
+  .chew { animation: chew 4.8s ease-in-out infinite; }
+  .crumbs { animation: crumbs 4.8s ease-in infinite; }
+  .spa-tilt { animation: spa-tilt 6.2s ease-in-out infinite; }
+  .spa-hand { animation: spa-hand 6.2s ease-in-out infinite; }
+  .glint { animation: glimmer 3.1s ease-in-out infinite; }
+  .glint:last-child { animation-delay: -1.4s; }
+}
+@keyframes seaside-nod {
+  0%, 58%, 100% { transform: rotate(-4deg); }
+  27%, 37% { transform: rotate(7deg) translateY(3px); }
+  75% { transform: rotate(-1deg); }
+}
+@keyframes coconut-toast {
+  0%, 52%, 100% { transform: none; }
+  25%, 34% { transform: translate(-3px, -23px) rotate(-9deg); }
+  76% { transform: translateY(-4px); }
+}
+@keyframes bakery-nod {
+  0%, 75%, 100% { transform: rotate(-4deg); }
+  27%, 34% { transform: translate(-3px, 7px) rotate(-8deg); }
+  48%, 63% { transform: translateY(-3px) rotate(2deg); }
+  55%, 70% { transform: translateY(2px); }
+}
+@keyframes take-bite {
+  0%, 10%, 51%, 100% { transform: none; }
+  26%, 34% { transform: rotate(16deg); }
+}
+@keyframes chew {
+  0%, 12%, 87%, 100% { transform: scaleY(.55); }
+  23%, 28% { transform: scaleY(1.2); }
+  35%, 48%, 63%, 76% { transform: scaleY(.15); }
+  41%, 55%, 70% { transform: scaleY(.42); }
+}
+@keyframes crumbs {
+  0%, 32%, 52%, 100% { opacity: 0; }
+  33% { opacity: 1; transform: none; }
+  51% { opacity: 0; transform: translate(-22px, 46px); }
+}
+@keyframes spa-tilt {
+  0%, 100% { transform: rotate(-2deg); }
+  43%, 57% { transform: rotate(-10deg) translateY(3px); }
+}
+@keyframes spa-hand {
+  0%, 100% { transform: rotate(3deg); }
+  43%, 57% { transform: translate(-6px, -6px) rotate(-2deg); }
+}
+@keyframes glimmer {
+  0%, 100% { opacity: .2; transform: scale(.4); }
+  46% { opacity: 1; transform: scale(1); }
+}
 .controls { gap: .4rem; }
 .controls button { padding: .7rem; width: 44px; height: 44px; }
 .controls button:first-child svg { transform: rotate(180deg); }
@@ -327,6 +403,8 @@ summary::after { content: '+'; }
 details[open] summary::after { content: '−'; }
 details p { margin-bottom: 1.2rem; }
 #contact p { max-width: 37ch; margin-bottom: 1.4rem; }
+.chat-links { display: flex; flex-wrap: wrap; gap: .65rem; }
+.chat-links .pill { padding-inline: 1.2rem; }
 form, label { display: grid; gap: .8rem; min-width: 0; }
 label { gap: .35rem; font-size: .9rem; font-weight: 550; }
 input, textarea, select {
@@ -344,6 +422,7 @@ form .pill { justify-self: start; }
 #contact #form-note { font-size: .85rem; max-width: none; margin: 0; }
 footer { padding: 2rem var(--inset) 1.4rem; }
 footer p { font-size: .84rem; }
+footer nav { justify-content: center; row-gap: 0; }
 
 @media (max-width: 76rem) {
   :root { --inset: 3.6vw; }
@@ -396,6 +475,8 @@ footer p { font-size: .84rem; }
   footer { justify-content: center; flex-direction: column; text-align: center; }
 }
 @media (max-width: 34rem) {
+  .chat-links .pill { width: 100%; }
+  footer nav { column-gap: .65rem; font-size: .8rem; }
   .actions { gap: .3rem .85rem; }
   .actions .pill { padding-inline: 1.15rem; min-height: 3rem; }
   .simple, .pill { font-size: .84rem; gap: .45rem; }
