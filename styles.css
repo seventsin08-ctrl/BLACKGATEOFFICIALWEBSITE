@@ -55,13 +55,25 @@ img { max-width: 100%; height: auto; display: block; object-fit: cover; }
 .pill, .controls button, .menu {
   border-radius: 99px;
   padding: .95rem 1.5rem;
-  background: linear-gradient(165deg, #36383b, #17181b);
   color: white;
-  transition: transform .2s, box-shadow .2s;
+  transition: transform .2s, box-shadow .2s, background-color .2s;
 }
+.menu, .skip { background: linear-gradient(165deg, #36383b, #17181b); }
 .pill:hover, .controls button:enabled:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px #0002;
+}
+.pill:not(.light, .skip) {
+  background: var(--accent);
+  box-shadow: 0 4px 12px #cc392421;
+}
+.pill:not(.light, .skip):is(:hover, :focus-visible) {
+  background: #ae301e;
+  box-shadow: 0 6px 16px #cc39243d;
+}
+.pill:not(.light, .skip):active {
+  background: #982912;
+  transform: translateY(0);
 }
 .light, .controls button { background: #fff; color: var(--ink); }
 .simple:hover, nav a:hover, .legal:hover { text-decoration: underline; text-underline-offset: .28em; }
