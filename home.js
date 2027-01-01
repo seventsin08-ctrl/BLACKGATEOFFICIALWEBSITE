@@ -108,7 +108,7 @@ contactForm.addEventListener('submit', (event) => {
     return !motionPreference.matches && !document.hidden && cycle.visible;
   }
 
-  function schedule(cycle) {
+  function schedule(cycle, delay = 2400) {
     if (cycle.timer || cycle.finish || !canAnimate(cycle)) return;
     cycle.timer = window.setTimeout(() => {
       cycle.timer = 0;
@@ -118,13 +118,14 @@ contactForm.addEventListener('submit', (event) => {
       const next = cycle.rows[cycle.index];
       previous.dataset.state = 'exit';
       next.dataset.state = 'enter';
+      const duration = cycle.kind === 'cascade' ? 1050 : 700;
       cycle.finish = window.setTimeout(() => {
         cycle.finish = 0;
         previous.dataset.state = 'idle';
         next.dataset.state = 'current';
-        schedule(cycle);
-      }, cycle.kind === 'cascade' ? 900 : 550);
-    }, 2400);
+        schedule(cycle, (cycle.kind === 'cascade' ? 2400 : 3200) - duration);
+      }, duration);
+    }, delay);
   }
 
   function update(cycle) {
