@@ -77,8 +77,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="home.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20270101-text-motion">
+  <script src="home.js?v=20270101-text-motion" defer></script>
   <script src="assets/motion-timing.js" defer></script>
   <script src="motion.js" defer></script>
 </head>
@@ -178,12 +178,13 @@
           </nav>
         </header>
         <div class="pitch">
-          <h1 id="hero-title">Custom websites for <em>small businesses.</em></h1>
+          <h1 id="hero-title" aria-label="Custom websites for small businesses.">Custom websites for <em class="text-cycle cascade-text" data-text-cycle="cascade" data-phrases="small businesses.|local shops.|restaurants.|salons &amp; spas.|dental clinics.|hotels &amp; resorts.|service providers.|growing brands." aria-hidden="true">small businesses.</em></h1>
           <p>We build websites for businesses across the Philippines. Help customers find your shop, browse your menu, or book a visit. See a free sample before you pay.</p>
           <div class="actions">
             <a class="pill" href="#contact">Get a free sample <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
             <a class="simple" href="#work">Explore demos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
+          <button type="button" class="text-motion-toggle" id="text-motion-toggle" hidden aria-pressed="false">Pause text motion</button>
         </div>
         <div class="facts">
           <div class="live-total"><img src="assets/shop.jpg" alt=""><b>50+</b>Live websites</div>
@@ -296,7 +297,10 @@
 
     <section class="pad panel" id="work" aria-labelledby="work-title">
       <div class="gallery-top">
-        <h2 id="work-title">Featured website demos</h2>
+        <div class="gallery-heading">
+          <h2 id="work-title">Featured website demos</h2>
+          <div class="chromatic-caption"><span class="text-motion-sr">Explore live demos.</span><span aria-hidden="true">Explore <span class="text-cycle chromatic-text" data-text-cycle="chromatic" data-phrases="live demos.|booking flows.|online menus.|business websites." aria-hidden="true">live demos.</span></span></div>
+        </div>
         <p>Explore eight sample projects. Try booking a resort stay, ordering from a bakery, or browsing rentals.</p>
       </div>
       <ul class="gallery" id="projects" aria-label="Demo projects">
@@ -647,6 +651,7 @@
     <section class="pad" id="smart-qr" aria-labelledby="qr-title">
       <div class="qr-copy">
         <h2 id="qr-title">Smart QR&nbsp;Code Integration</h2>
+        <div class="chromatic-caption"><span class="text-motion-sr">One scan. Book online.</span><span aria-hidden="true">One scan. <span class="text-cycle chromatic-text" data-text-cycle="chromatic" data-phrases="Book online.|Find your business.|Browse services.|Stay connected." aria-hidden="true">Book online.</span></span></div>
         <p>Help passersby find you online and give regulars a shortcut to book again. Print a custom QR code on your storefront, posters, business cards, or receipts.</p>
         <p>Link directly to your website or social profile, or bring all your links together in one code. Customers can browse services, book appointments, and follow you with a single scan.</p>
         <a class="pill" href="#contact">Ask about QR codes <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
