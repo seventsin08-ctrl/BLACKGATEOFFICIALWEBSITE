@@ -165,10 +165,10 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
 .pitch p { font-size: clamp(1rem, 1.27vw, 1.16rem); max-width: 42ch; margin-top: 1.1rem; }
 .actions { gap: .6rem 1.5rem; margin-top: clamp(1.4rem, 2.6vw, 2.3rem); }
 .actions .pill { padding-inline: 1.65rem; min-height: 3.35rem; }
-.facts { display: grid; gap: var(--gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.facts a {
+.facts { display: grid; gap: var(--gap); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.facts > * {
   border-radius: 1.1rem;
-  padding: 2.25rem clamp(.7rem, 1.3vw, 1.3rem) 1.35rem;
+  padding: 2.25rem clamp(.55rem, 1vw, 1rem) 1.35rem;
   background: #ffffffeb;
   position: relative;
   box-shadow: 0 8px 20px #28282a04;
@@ -457,6 +457,169 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
 .controls button:first-child svg { transform: rotate(180deg); }
 .controls button:disabled { opacity: .45; cursor: default; }
 
+/* A printed code and its working mobile destination. */
+#smart-qr {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(27rem, 1.1fr);
+  align-items: center;
+  gap: 5%;
+  padding-bottom: 0;
+}
+.qr-copy h2 { max-width: 9em; }
+.qr-copy p { max-width: 43ch; }
+.qr-copy p + p { margin-top: .8rem; }
+.qr-copy .pill { margin-top: 1.6rem; }
+.qr-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9% minmax(0, 1.16fr);
+  padding: 2rem 5%;
+  overflow: hidden;
+  gap: 2%;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(ellipse at 40% 30%, #fbfbfc, #e8e8eb);
+}
+.qr-example {
+  display: grid;
+  justify-self: end;
+  width: min(100%, 12.8rem);
+  align-self: stretch;
+  margin-bottom: -2rem;
+  grid-template-rows: auto 1fr;
+  gap: .7rem;
+}
+.qr-customer {
+  width: min(115%, 12rem);
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  justify-self: center;
+  align-self: end;
+}
+.scan-head { transform-origin: 86px 134px; }
+.scan-eyes { transform-origin: 155px 69px; }
+.scan-arm { transform-origin: 157px 187px; }
+.scan-done, .scan-flash { opacity: 0; }
+.qr-print {
+  position: relative;
+  align-self: center;
+  border-radius: 1rem;
+  color: white;
+  background: var(--ink);
+  box-shadow: 0 14px 24px #161b2421;
+}
+.qr-print img { width: 100%; border-radius: 1rem; }
+.qr-print span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5em;
+  padding: .85rem 0;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.qr-arrow { width: 100%; color: var(--accent); align-self: start; margin-top: min(20vw, 6rem); }
+#qr-links {
+  display: grid;
+  width: min(100%, 14rem);
+  gap: .4rem;
+  padding: .6rem .65rem 1rem;
+  background: white;
+  border: .38rem solid var(--ink);
+  border-radius: 2rem;
+  box-shadow: 0 1rem 2rem #11131a26, inset 0 0 0 2px #ddd;
+  scroll-margin-top: 3rem;
+}
+#qr-links::before {
+  content: '';
+  width: 30%;
+  height: .52rem;
+  background: var(--ink);
+  border-radius: 1rem;
+  justify-self: center;
+}
+#qr-links img { width: 3.5rem; justify-self: center; }
+#qr-links h3 { text-align: center; margin: -.8rem 0 .55rem; letter-spacing: -.055em; font-weight: 800; }
+#qr-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .4rem;
+  background: var(--paper);
+  border-radius: 2rem;
+  font-weight: 600;
+  font-size: .82rem;
+  letter-spacing: -.02em;
+  padding: .5rem .85rem;
+  min-height: 44px;
+  transition: background .2s, color .2s;
+}
+#qr-links a:first-of-type, #qr-links a:hover, #qr-links a:focus-visible { background: var(--ink); color: white; }
+#qr-links a:first-of-type:hover { background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .qr-print::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    aspect-ratio: 1;
+    width: 100%;
+    background: linear-gradient(to right, var(--accent) 3%, transparent 3% 97%, var(--accent) 97%) no-repeat;
+    background-size: 100% 3px;
+    animation: qr-scan 5s ease-in-out infinite;
+  }
+  .qr-arrow { animation: point-to-phone 5s ease-in-out infinite; }
+  .scan-head { animation: scan-look 5s ease-in-out infinite; }
+  .scan-eyes { animation: guest-blink 5s ease-in-out infinite; }
+  .scan-arm { animation: raise-phone 5s ease-in-out infinite; }
+  .scan-beam { animation: read-code 5s ease-in-out infinite; }
+  .scan-done { animation: code-read 5s ease-in-out infinite; }
+  .scan-flash { animation: flash 5s ease-in-out infinite; }
+  .qr-print .icon { transition: transform .22s; }
+  .qr-print:hover .icon { transform: translate(2px, -2px); }
+  #qr-links:target a { animation: reveal-link .45s backwards; }
+  #qr-links:target a:nth-of-type(2) { animation-delay: .08s; }
+  #qr-links:target a:nth-of-type(3) { animation-delay: .16s; }
+  #qr-links:target a:nth-of-type(4) { animation-delay: .24s; }
+  #qr-links:target a:nth-of-type(5) { animation-delay: .32s; }
+}
+@keyframes qr-scan {
+  0%, 25% { opacity: 0; background-position: 0 9%; }
+  30% { opacity: 1; }
+  51% { opacity: 1; background-position: 0 91%; }
+  55%, 100% { opacity: 0; background-position: 0 91%; }
+}
+@keyframes scan-look {
+  0%, 100% { transform: rotate(6deg); }
+  26%, 52% { transform: rotate(-7deg); }
+  63% { transform: translateY(4px) rotate(3deg); }
+}
+@keyframes raise-phone {
+  0%, 9%, 91%, 100% { transform: rotate(11deg); }
+  27%, 67% { transform: rotate(-5deg); }
+}
+@keyframes read-code {
+  0%, 25% { opacity: 0; transform: none; }
+  30% { opacity: 1; }
+  51% { opacity: 1; transform: translateY(28px); }
+  55%, 100% { opacity: 0; transform: translateY(28px); }
+}
+@keyframes code-read {
+  0%, 52%, 90%, 100% { opacity: 0; }
+  57%, 80% { opacity: 1; }
+}
+@keyframes flash {
+  0%, 52%, 68%, 100% { opacity: 0; }
+  58% { opacity: 1; }
+}
+@keyframes point-to-phone {
+  0%, 55%, 85%, 100% { transform: translateX(-5%); }
+  68% { transform: translateX(9%); }
+}
+@keyframes reveal-link {
+  from { opacity: .15; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 /* Apps, estimates and inquiries */
 .apps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .apps article { background: var(--paper); color: var(--ink); padding: 1rem; }
@@ -626,10 +789,12 @@ footer nav { justify-content: center; row-gap: 0; }
   .showcase { min-height: 0; aspect-ratio: 1.08; }
   .hero-photo img { object-position: 50% 39%; }
   .shortcuts { top: 1rem; }
-  .facts a { padding: 1.65rem .75rem .95rem; }
+  .facts > * { padding: 1.65rem .75rem .95rem; }
   .facts b { font-size: 2rem; }
   .facts img { width: 2.2rem; height: 2.2rem; top: -1.05rem; }
   .sketch { width: 85%; margin-inline: auto; }
+  #smart-qr { grid-template-columns: 1fr; gap: 1.8rem; }
+  .qr-copy h2, .qr-copy p { max-width: none; }
   .types img { width: 5rem; }
   .gallery { --cols: 2; }
   .gallery-top { flex-direction: column; align-items: start; margin-bottom: 1.4rem; }
@@ -648,7 +813,7 @@ footer nav { justify-content: center; row-gap: 0; }
   .showcase { aspect-ratio: .9; }
   .shortcuts { gap: .35rem; inset-inline: 2%; }
   .shortcuts .pill { font-size: .76rem; }
-  .facts a { padding-inline: .6rem; font-size: .76rem; }
+  .facts > * { padding-inline: .6rem; font-size: .76rem; }
   .types a { gap: .75rem; padding-right: .75rem; }
   .types img { width: 4.3rem; }
   .apps, .gallery { grid-template-columns: 1fr; }
@@ -658,6 +823,23 @@ footer nav { justify-content: center; row-gap: 0; }
   .project strong { font-size: 1.3rem; }
   .sketch { width: 100%; }
   .pad { padding-block: 2.45rem; }
+}
+@media (max-width: 31rem) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.85rem; }
+  .facts > * { padding: 1.4rem .9rem .85rem; }
+  .qr-demo { grid-template-columns: 1fr 7% 1.3fr; padding: 1.5rem .75rem; }
+  .qr-example { margin-bottom: -1.5rem; grid-template-rows: 1fr auto; }
+  .qr-customer { width: 110%; }
+  .qr-print span { font-size: .75rem; padding: .65rem 0; }
+  #qr-links { padding: .6rem .4rem .8rem; border-width: .29rem; border-radius: 1.55rem; }
+  #qr-links a { padding-inline: .45rem; font-size: .76rem; }
+}
+@media (max-width: 22.4rem) {
+  .qr-demo { grid-template-columns: 1fr; justify-items: center; gap: .9rem; padding: 1.6rem 1rem; }
+  .qr-example { justify-self: center; margin: 0; width: min(100%, 11rem); overflow: hidden; }
+  .qr-customer { width: 75%; }
+  .qr-arrow { width: 2.5rem; rotate: 90deg; margin: 0; }
+  #qr-links { width: min(100%, 15rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
