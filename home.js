@@ -94,9 +94,7 @@ contactForm.addEventListener('submit', (event) => {
 // Reusable text transitions: no dependency, offscreen and background-tab pauses.
 (() => {
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const pauseButton = document.querySelector('#text-motion-toggle');
   const cycles = [];
-  let paused = false;
 
   function showStatic(cycle) {
     window.clearTimeout(cycle.timer);
@@ -107,7 +105,7 @@ contactForm.addEventListener('submit', (event) => {
   }
 
   function canAnimate(cycle) {
-    return !paused && !motionPreference.matches && !document.hidden && cycle.visible;
+    return !motionPreference.matches && !document.hidden && cycle.visible;
   }
 
   function schedule(cycle) {
@@ -177,18 +175,7 @@ contactForm.addEventListener('submit', (event) => {
     else update(cycle);
   });
 
-  if (pauseButton && cycles.length) {
-    pauseButton.hidden = motionPreference.matches;
-    pauseButton.addEventListener('click', () => {
-      paused = !paused;
-      pauseButton.setAttribute('aria-pressed', String(paused));
-      pauseButton.textContent = paused ? 'Resume text motion' : 'Pause text motion';
-      cycles.forEach(update);
-    });
-  }
-
   motionPreference.addEventListener('change', () => {
-    if (pauseButton) pauseButton.hidden = motionPreference.matches;
     if (motionPreference.matches) cycles.forEach(showStatic);
     else cycles.forEach(update);
   });

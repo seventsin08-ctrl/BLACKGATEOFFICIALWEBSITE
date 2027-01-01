@@ -961,24 +961,12 @@ footer nav { justify-content: center; row-gap: 0; }
   0% { opacity: .65; transform: translateX(var(--split)); }
   100% { opacity: 0; transform: translateX(0); }
 }
-.text-motion-toggle {
-  position: absolute;
-  right: 0;
-  bottom: .2rem;
-  min-height: 44px;
-  padding: .3rem 0 .3rem .6rem;
-  color: var(--muted);
-  font-weight: 550;
-  font-size: .75rem;
-}
-.text-motion-toggle:hover { text-decoration: underline; text-underline-offset: .2em; }
 @media (prefers-reduced-motion: reduce) {
   .text-cycle *, .text-cycle *::before, .text-cycle *::after {
     animation: none !important;
     transition: none !important;
   }
   .text-cycle .cycle-phrase[data-state="exit"] { visibility: hidden; }
-  .text-motion-toggle { display: none; }
 }
 .text-motion-sr {
   position: absolute;
