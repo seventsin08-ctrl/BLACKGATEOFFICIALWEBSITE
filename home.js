@@ -33,20 +33,68 @@ const gallery = document.querySelector('#projects');
 const galleryFooter = document.querySelector('.gallery-footer');
 const controls = galleryFooter.querySelector('.controls');
 const [previous, next] = controls.querySelectorAll('button');
+const [rangeStart, rangeEnd] = controls.querySelectorAll('number-flow');
+const rangeStatus = controls.querySelector('[role="status"]');
+const demoCount = gallery.children.length;
+controls.querySelector('.demo-total').textContent = 'of ' + demoCount;
+let lastRange, announceTimer, cardStep, visibleCards, maxScroll;
 const showAll = document.querySelector('#show-all');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+function setDemoNumber(element, value) {
+  if (element.update) element.update(value);
+  else element.textContent = value;
+}
+
+function measureGallery() {
+  if (controls.hidden) return;
+  const [first, second] = gallery.children;
+  cardStep = second.offsetLeft - first.offsetLeft;
+  visibleCards = Number(getComputedStyle(gallery).getPropertyValue('--cols'));
+  maxScroll = gallery.scrollWidth - gallery.clientWidth;
+  updateControls();
+}
+
 function updateControls() {
-  previous.disabled = gallery.scrollLeft <= 1;
-  next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 1;
+  if (controls.hidden || !cardStep) return;
+  const left = gallery.scrollLeft;
+  previous.disabled = left <= 1;
+  next.disabled = left >= maxScroll - 1;
+  const start = Math.max(1, Math.min(demoCount - visibleCards + 1, 1 + Math.round(left / cardStep)));
+  const end = start + visibleCards - 1;
+  const label = (visibleCards === 1 ? 'Demo ' + start : 'Demos ' + start + ' to ' + end) + ' of ' + demoCount;
+  if (label === lastRange) return;
+  lastRange = label;
+  setDemoNumber(rangeStart, start);
+  rangeEnd.parentElement.hidden = visibleCards === 1;
+  if (visibleCards > 1) setDemoNumber(rangeEnd, end);
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => { rangeStatus.textContent = label; }, 180);
+}
+
+// The plain counter works immediately and stays usable without the animation bundle.
+if (!reduceMotion.matches && 'IntersectionObserver' in window && 'customElements' in window) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    const script = document.createElement('script');
+    script.src = 'assets/number-flow-0.6.2.js';
+    script.onload = () => {
+      for (const digit of [rangeStart, rangeEnd]) {
+        digit.transformTiming = {duration: 280, easing: 'ease-out'};
+        digit.opacityTiming = {duration: 140, easing: 'ease-out'};
+      }
+      lastRange = null;
+      updateControls();
+    };
+    document.head.append(script);
+  }, {rootMargin: '400px'});
+  observer.observe(gallery);
 }
 
 function slide(direction) {
-  const [first, second] = gallery.children;
-  const step = second.offsetLeft - first.offsetLeft;
-  const columns = Number(getComputedStyle(gallery).getPropertyValue('--cols'));
   gallery.scrollBy({
-    left: direction * columns * step,
+    left: direction * visibleCards * cardStep,
     behavior: reduceMotion.matches ? 'instant' : 'smooth'
   });
 }
@@ -54,18 +102,19 @@ function slide(direction) {
 previous.addEventListener('click', () => slide(-1));
 next.addEventListener('click', () => slide(1));
 gallery.addEventListener('scroll', updateControls);
-window.addEventListener('resize', updateControls);
+if ('ResizeObserver' in window) new ResizeObserver(measureGallery).observe(gallery.firstElementChild);
+else window.addEventListener('resize', measureGallery);
 showAll.addEventListener('click', () => {
   const expanded = gallery.classList.toggle('sliding') === false;
   controls.hidden = expanded;
   showAll.textContent = expanded ? 'Show fewer demos' : 'View all demos';
   showAll.setAttribute('aria-expanded', String(expanded));
-  updateControls();
+  measureGallery();
   gallery.scrollIntoView({block: 'start'});
 });
 gallery.classList.add('sliding');
 galleryFooter.hidden = false;
-updateControls();
+measureGallery();
 
 const contactForm = document.querySelector('#contact-form');
 document.querySelectorAll('[data-interest]').forEach((link) => {

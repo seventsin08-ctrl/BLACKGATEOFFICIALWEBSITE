@@ -79,8 +79,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20270101-cascade-fit">
-  <script src="home.js?v=20270101-cascade-fit" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20270101-demo-range">
+  <script src="home.js?v=20270101-demo-range" defer></script>
   <script src="assets/motion-timing.js" defer></script>
   <script src="motion.js" defer></script>
 </head>
@@ -658,6 +658,11 @@
         <button class="pill" id="show-all" aria-controls="projects" aria-expanded="false">View all demos</button>
         <div class="controls">
           <button type="button" aria-label="Previous demos" aria-controls="projects" disabled><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span class="demo-count" aria-hidden="true">
+            <number-flow></number-flow><span class="demo-end">–<number-flow></number-flow></span>
+            <span class="demo-total"></span>
+          </span>
+          <span class="text-motion-sr" role="status" aria-atomic="true"></span>
           <button type="button" aria-label="Next demos" aria-controls="projects"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
       </div>
