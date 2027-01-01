@@ -485,7 +485,7 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
   width: min(100%, 12.8rem);
   align-self: stretch;
   margin-bottom: -2rem;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: 1fr auto;
   gap: .7rem;
 }
 .qr-customer {
@@ -497,8 +497,9 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
   align-self: end;
 }
 .scan-head { transform-origin: 86px 134px; }
-.scan-eyes { transform-origin: 155px 69px; }
-.scan-arm { transform-origin: 157px 187px; }
+.scan-eyes { transform-origin: 155px 72px; }
+.scan-arm { transform-origin: 151px 192px; }
+.scan-phone { transform: translate(-6px, 0); }
 .scan-done, .scan-flash { opacity: 0; }
 .qr-print {
   position: relative;
@@ -570,7 +571,7 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
   }
   .qr-arrow { animation: point-to-phone 5s ease-in-out infinite; }
   .scan-head { animation: scan-look 5s ease-in-out infinite; }
-  .scan-eyes { animation: guest-blink 5s ease-in-out infinite; }
+  .scan-eyes { animation: scan-gaze 5s ease-in-out infinite; }
   .scan-arm { animation: raise-phone 5s ease-in-out infinite; }
   .scan-beam { animation: read-code 5s ease-in-out infinite; }
   .scan-done { animation: code-read 5s ease-in-out infinite; }
@@ -590,13 +591,18 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
   55%, 100% { opacity: 0; background-position: 0 91%; }
 }
 @keyframes scan-look {
-  0%, 100% { transform: rotate(6deg); }
-  26%, 52% { transform: rotate(-7deg); }
-  63% { transform: translateY(4px) rotate(3deg); }
+  0%, 100% { transform: rotate(3deg); }
+  26%, 52% { transform: rotate(-9deg); }
+  63% { transform: translateY(3px) rotate(2deg); }
+}
+@keyframes scan-gaze {
+  0%, 75%, 81%, 100% { transform: translate(1px, 1px); }
+  22%, 54% { transform: translate(0, -2px); }
+  78% { transform: scaleY(.08); }
 }
 @keyframes raise-phone {
-  0%, 9%, 91%, 100% { transform: rotate(11deg); }
-  27%, 67% { transform: rotate(-5deg); }
+  0%, 9%, 91%, 100% { transform: rotate(8deg); }
+  27%, 67% { transform: rotate(-8deg); }
 }
 @keyframes read-code {
   0%, 25% { opacity: 0; transform: none; }
@@ -629,7 +635,7 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
 .apps p { margin-top: .45rem; font-size: .91rem; }
 .apps .simple { margin-right: .85rem; }
 .legal { font-size: .8rem; display: inline-block; }
-.answers a { text-decoration: underline; text-underline-offset: .2em; }
+.answers a, .text-link { text-decoration: underline; text-underline-offset: .2em; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.2rem; counter-reset: step; }
 .steps li { counter-increment: step; border-top: 1px solid #c9cacc; padding-top: 1.5rem; }
 .steps h3::before { content: counter(step) "."; color: var(--accent); margin-right: .5rem; }

@@ -1,14 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-PH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tindahan Tracker · Free inventory app</title>
-<meta name="description" content="Free offline inventory app for small stores, made by BlackGate.">
+<title>Tindahan Tracker | Free Sari-Sari Store Inventory App</title>
+<meta name="description" content="Track stock, sales and low inventory in your sari-sari store with Tindahan Tracker by BlackGate. Download the free HTML app to use it offline in your browser.">
+<link rel="canonical" href="https://blackgate-p6k1.onrender.com/demos/inventory/index.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0f766e">
-<meta property="og:title" content="Tindahan Tracker · Free inventory app by BlackGate">
-<meta property="og:description" content="A free stock tracker for sari-sari stores: add items, sell, restock and see low stock.">
+<meta property="og:title" content="Tindahan Tracker | Free Sari-Sari Store Inventory App">
+<meta property="og:description" content="Track stock, sales and restocks in your browser. Download Tindahan Tracker by BlackGate to work offline.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="BlackGate">
+<meta property="og:locale" content="en_PH">
+<meta property="og:url" content="https://blackgate-p6k1.onrender.com/demos/inventory/index.html">
+<meta property="og:image" content="https://blackgate-p6k1.onrender.com/assets/inventory.jpg">
+<meta property="og:image:alt" content="Shop owner checking inventory on a tablet">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tindahan Tracker | Free Sari-Sari Store Inventory App">
+<meta name="twitter:description" content="A free stock and sales tracker for small stores, available offline in your browser.">
+<meta name="twitter:image" content="https://blackgate-p6k1.onrender.com/assets/inventory.jpg">
+<meta name="twitter:image:alt" content="Shop owner checking inventory on a tablet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tindahan Tracker",
+  "url": "https://blackgate-p6k1.onrender.com/demos/inventory/index.html",
+  "description": "Free inventory and sales tracker for sari-sari stores. The downloaded HTML app runs offline in a browser.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en-PH",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://blackgate-p6k1.onrender.com/#organization",
+    "name": "BlackGate",
+    "url": "https://blackgate-p6k1.onrender.com/"
+  },
+  "offers": {"@type": "Offer", "price": 0, "priceCurrency": "PHP"}
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M16 26h32v22H16zM14 18h36l-2 8H16z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   :root{--bg:#f3f6f5;--card:#fff;--ink:#10201d;--muted:#5d6f6b;--line:#dfe7e5;--teal:#0f766e;--teal-2:#14b8a6;--soft:#e6f4f1;--warn:#b45309;--warn-bg:#fef3c7;--bad:#b91c1c;--bad-bg:#fee2e2;
@@ -94,7 +125,7 @@
 
 <div class="app">
   <header class="top">
-    <div class="brand"><div class="ic" aria-hidden="true">🏪</div><div><h1>Tindahan Tracker</h1><p>Stock and sales for your store</p></div></div>
+    <div class="brand"><div class="ic" aria-hidden="true">🏪</div><div><h1>Tindahan Tracker</h1><p>Free inventory and sales tracker for sari-sari stores</p></div></div>
     <button class="btn" id="reset">↺ Reset demo data</button>
   </header>
 
@@ -108,7 +139,7 @@
   <div class="grid">
     <section class="panel" aria-labelledby="inv-title">
       <div class="panel-head">
-        <h2 id="inv-title">Inventory</h2>
+        <h2 id="inv-title">Store inventory</h2>
         <div class="tools">
           <label class="sr-only" for="q">Search items</label>
           <input class="search" id="q" type="search" placeholder="Search items…">

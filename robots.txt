@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blackgate-p6k1.onrender.com/sitemap.xml
