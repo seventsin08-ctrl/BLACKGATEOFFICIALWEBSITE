@@ -179,6 +179,11 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
   transition: transform .2s;
 }
 .facts a:hover { transform: translateY(-4px); }
+.facts .live-total {
+  background: linear-gradient(165deg, #36383b, #17181b);
+  color: #eeeef0;
+}
+.facts .live-total b { color: white; }
 .facts img {
   position: absolute;
   width: 2.65rem;
