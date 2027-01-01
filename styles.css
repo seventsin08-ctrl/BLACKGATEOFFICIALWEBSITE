@@ -979,3 +979,17 @@ footer nav { justify-content: center; row-gap: 0; }
   border: 0;
 }
 .qr-copy .chromatic-caption + p { margin-top: .85rem; }
+
+/* One-time, on-view word reveal. Unenhanced and reduced-motion text stays visible. */
+@media (prefers-reduced-motion: no-preference) {
+  .bg-word-reveal .bg-reveal-word {
+    display: inline-block;
+    animation: bg-soft-word-reveal .48s cubic-bezier(.22,.61,.36,1) both;
+    animation-delay: calc(var(--word-index) * 45ms + var(--reveal-delay, 0ms));
+  }
+  .bg-word-reveal[data-word-reveal="support"] { --reveal-delay: 140ms; }
+  @keyframes bg-soft-word-reveal {
+    from { opacity: 0; transform: translateY(.2em); filter: blur(5px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+}

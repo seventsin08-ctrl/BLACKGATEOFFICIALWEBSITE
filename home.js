@@ -181,3 +181,59 @@ contactForm.addEventListener('submit', (event) => {
   });
   document.addEventListener('visibilitychange', () => cycles.forEach(update));
 })();
+
+// Reveal selected, static headings and descriptions once as they enter view.
+// The text is never hidden while waiting for an observer, and no button is needed.
+(() => {
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (preference.matches || !('IntersectionObserver' in window)) return;
+  const targets = document.querySelectorAll('[data-word-reveal]');
+  const active = new Map();
+
+  function restore(element) {
+    const entry = active.get(element);
+    if (!entry) return;
+    window.clearTimeout(entry.timer);
+    element.classList.remove('bg-word-reveal');
+    element.textContent = entry.text;
+    active.delete(element);
+  }
+
+  function reveal(element) {
+    if (preference.matches || element.children.length) return;
+    const text = element.textContent;
+    const parts = text.split(/(\s+)/);
+    let index = 0;
+    const fragment = document.createDocumentFragment();
+    parts.forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) {
+        fragment.append(document.createTextNode(part));
+      } else {
+        const word = document.createElement('span');
+        word.className = 'bg-reveal-word';
+        word.style.setProperty('--word-index', String(index++));
+        word.textContent = part;
+        fragment.append(word);
+      }
+    });
+    element.replaceChildren(fragment);
+    element.classList.add('bg-word-reveal');
+    const delay = element.dataset.wordReveal === 'support' ? 140 : 0;
+    active.set(element, { text, timer: window.setTimeout(() => restore(element), 520 + Math.max(0, index - 1) * 45 + delay) });
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      reveal(entry.target);
+    });
+  }, { threshold: .15 });
+  targets.forEach(target => observer.observe(target));
+  preference.addEventListener('change', () => {
+    if (!preference.matches) return;
+    observer.disconnect();
+    Array.from(active.keys()).forEach(restore);
+  });
+})();
